@@ -1,0 +1,17 @@
+Outlook {'Overcast': {'Yes': 4, 'No': 0}, 'Rainy': {'Yes': 3, 'No': 2}, 'Sunny': {'Yes': 2, 'No': 3}}
+Temp {'Cool': {'Yes': 3, 'No': 1}, 'Hot': {'Yes': 2, 'No': 2}, 'Mild': {'Yes': 4, 'No': 2}}
+Humidity {'High': {'Yes': 3, 'No': 4}, 'Normal': {'Yes': 6, 'No': 1}}
+Windy {False: {'Yes': 6, 'No': 2}, True: {'Yes': 3, 'No': 3}}
+Lop No: prior=5/14
+ P(X1=Sunny|No)=3/5
+ P(X2=Cool|No)=1/5
+ P(X3=High|No)=4/5
+ P(X4=True|No)=3/5
+Lop Yes: prior=9/14
+ P(X1=Sunny|Yes)=2/9
+ P(X2=Cool|Yes)=3/9
+ P(X3=High|Yes)=3/9
+ P(X4=True|Yes)=3/9
+Scores: {'No': 0.02057142857142857, 'Yes': 0.005291005291005291}
+Posterior: {'No': 0.795417348608838, 'Yes': 0.20458265139116202}
+Du doan: No

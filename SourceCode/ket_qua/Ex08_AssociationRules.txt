@@ -1,0 +1,12 @@
+Theo transaction ID:
+s(e)=8/10=0.8000
+s(bd)=2/10=0.2000
+s(bde)=2/10=0.2000
+conf(bd->e)=2/2=1.0000
+conf(e->bd)=2/8=0.2500
+Theo customer ID (gop hai giao dich, cach hieu thay the):
+s(e)=4/5=0.8000
+s(bd)=5/5=1.0000
+s(bde)=4/5=0.8000
+conf(bd->e)=4/5=0.8000
+conf(e->bd)=4/4=1.0000

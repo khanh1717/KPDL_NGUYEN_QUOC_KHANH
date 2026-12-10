@@ -1,0 +1,6 @@
+Train IDs: [ 1  2  3  5  6  8  9 10 11 12 13 14 16 17 19 20] Test IDs: [ 4  7 15 18] Actual: ['+' '+' '-' '-']
+k=1 pred=[np.str_('+'), np.str_('+'), np.str_('-'), np.str_('+')] matrix=[[2, 0], [1, 1]] acc=0.7500
+k=3 pred=[np.str_('+'), np.str_('+'), np.str_('-'), np.str_('+')] matrix=[[2, 0], [1, 1]] acc=0.7500
+k=5 pred=[np.str_('+'), np.str_('-'), np.str_('-'), np.str_('+')] matrix=[[1, 1], [1, 1]] acc=0.5000
+k=7 pred=[np.str_('+'), np.str_('-'), np.str_('-'), np.str_('-')] matrix=[[1, 1], [0, 2]] acc=0.7500
+k=9 pred=[np.str_('+'), np.str_('-'), np.str_('-'), np.str_('-')] matrix=[[1, 1], [0, 2]] acc=0.7500

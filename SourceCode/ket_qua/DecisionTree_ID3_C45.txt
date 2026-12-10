@@ -1,0 +1,46 @@
+ID3 {
+  "feature": "Outlook",
+  "default": "Yes",
+  "children": {
+    "Overcast": "Yes",
+    "Rainy": {
+      "feature": "Windy",
+      "default": "Yes",
+      "children": {
+        "False": "Yes",
+        "True": "No"
+      }
+    },
+    "Sunny": {
+      "feature": "Humidity",
+      "default": "No",
+      "children": {
+        "High": "No",
+        "Normal": "Yes"
+      }
+    }
+  }
+}
+C4.5 {
+  "feature": "Outlook",
+  "default": "Yes",
+  "children": {
+    "Overcast": "Yes",
+    "Rainy": {
+      "feature": "Windy",
+      "default": "Yes",
+      "children": {
+        "False": "Yes",
+        "True": "No"
+      }
+    },
+    "Sunny": {
+      "feature": "Humidity",
+      "default": "No",
+      "children": {
+        "High": "No",
+        "Normal": "Yes"
+      }
+    }
+  }
+}
