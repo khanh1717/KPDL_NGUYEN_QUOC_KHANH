@@ -1,0 +1,6 @@
+﻿Thuộc tính,Data type,Attribute type
+SL,float64,"Định lượng liên tục, tỷ lệ"
+SW,float64,"Định lượng liên tục, tỷ lệ"
+PL,float64,"Định lượng liên tục, tỷ lệ"
+PW,float64,"Định lượng liên tục, tỷ lệ"
+Species,str,Định danh (nominal)

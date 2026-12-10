@@ -1,0 +1,7 @@
+﻿Hạng,Cặp,Nhận xét
+1,PL–PW,"Setosa tách rõ, hai lớp còn lại ít chồng lấn"
+2,SL–PW,"PW phân tách tốt, SL hỗ trợ"
+3,SW–PW,"PW phân tách tốt, SW bổ sung"
+4,SL–PL,PL tách Setosa tốt
+5,SW–PL,"PL tách Setosa, hai lớp sau giao nhau"
+6,SL–SW,Các lớp chồng lấn nhiều

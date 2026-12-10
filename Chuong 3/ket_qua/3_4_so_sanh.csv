@@ -1,0 +1,5 @@
+﻿Tiêu chí,Selection,Extraction
+Quá trình,"4 -> 2: chọn PL, PW",4 -> 2: chuẩn hóa rồi PCA
+Đầu ra,Cột gốc (cm),"PC1, PC2"
+Nhãn,Fisher dùng nhãn,PCA không dùng nhãn
+Diễn giải,Dễ hiểu,Tổ hợp tuyến tính

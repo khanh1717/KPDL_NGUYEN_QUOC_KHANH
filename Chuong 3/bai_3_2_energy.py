@@ -1,0 +1,11 @@
+from common import *
+print('3.2. Chọn số chiều với energy >= 95%')
+Z,p,T=pca_data(); ratio=p.explained_variance_ratio_; cum=ratio.cumsum()
+k=int(np.searchsorted(cum,.95)+1)
+table(pd.DataFrame({'PC':range(1,5),'Variance (%)':ratio*100,'Energy (%)':cum*100}),'3_2_energy',index=False)
+print(f'Energy(2)={ratio[0]*100:.4f}+{ratio[1]*100:.4f}={cum[1]*100:.4f}%')
+print(f'Chọn k={k}; phần phương sai mất đi: {(1-cum[k-1])*100:.4f}%')
+fig,ax=plt.subplots(figsize=(8,4)); ax.plot(range(1,5),cum*100,'o-',label='Cumulative variance'); ax.axhline(95,ls='--',color='tomato',label='95% threshold')
+for i,v in enumerate(cum,1): ax.annotate(f'{v*100:.2f}%',(i,v*100),xytext=(0,8),textcoords='offset points',ha='center')
+ax.set_xticks(range(1,5)); ax.set_ylim(65,105); ax.set_xlabel('Number of PCs'); ax.set_ylabel('Energy (%)'); ax.set_title('Cumulative explained variance'); ax.legend(); ax.grid(alpha=.2)
+save(fig,'3_2_energy')

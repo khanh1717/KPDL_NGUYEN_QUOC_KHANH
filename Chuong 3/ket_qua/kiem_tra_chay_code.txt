@@ -1,0 +1,33 @@
+Đang chạy bai_1_1_cau_truc.py
+OK
+Đang chạy bai_1_2_kieu_du_lieu.py
+OK
+Đang chạy bai_1_3_bieu_dien.py
+OK
+Đang chạy bai_1_4_thong_ke.py
+OK
+Đang chạy bai_1_5_pearson.py
+OK
+Đang chạy bai_2_1_feature_2d.py
+OK
+Đang chạy bai_2_2_feature_3d.py
+OK
+Đang chạy bai_2_3_fisher.py
+OK
+Đang chạy bai_2_4_doi_chieu.py
+OK
+Đang chạy bai_3_1_pca.py
+OK
+Đang chạy bai_3_2_energy.py
+OK
+Đang chạy bai_3_3_pca_visualization.py
+OK
+Đang chạy bai_3_4_selection_extraction.py
+OK
+Đang chạy bai_4_1_minmax.py
+OK
+Đang chạy bai_4_2_zscore.py
+OK
+Đang chạy bai_4_3_so_sanh.py
+OK
+Hoàn thành: 16/16. Xem thư mục ket_qua.
