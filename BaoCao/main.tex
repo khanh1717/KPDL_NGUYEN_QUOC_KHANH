@@ -1,0 +1,2556 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\usepackage[a4paper,left=1.905cm,right=1.905cm,top=2.54cm,bottom=2.54cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,array,calc,xcolor,hyperref,xurl,enumitem,titlesec,tikz,etoolbox,newunicodechar,adjustbox,needspace,fvextra}
+\hypersetup{hidelinks,pdftitle={Báo cáo kết thúc học phần Khai phá dữ liệu},pdfauthor={Nguyễn Quốc Khánh}}
+\setcounter{secnumdepth}{0}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}\raggedbottom
+\setlength{\LTpre}{3pt}\setlength{\LTpost}{3pt}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.08}
+\BeforeBeginEnvironment{longtable}{\begingroup\small}
+\AfterEndEnvironment{longtable}{\endgroup}
+\setlist{nosep,leftmargin=1.5em}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{}{0pt}{}
+\titleformat{\paragraph}[block]{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{4pt}
+\titlespacing*{\paragraph}{0pt}{6pt}{3pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\tocrow}[3]{\noindent\hspace*{#1}\hyperref[#3]{#2}\nobreak\dotfill\nobreak\pageref{#3}\par}
+\newunicodechar{₀}{\textsubscript{0}}\newunicodechar{₁}{\textsubscript{1}}\newunicodechar{₂}{\textsubscript{2}}\newunicodechar{₃}{\textsubscript{3}}\newunicodechar{₄}{\textsubscript{4}}\newunicodechar{ⱼ}{\textsubscript{j}}\newunicodechar{ₖ}{\textsubscript{k}}
+\newunicodechar{ᵀ}{\textsuperscript{T}}\newunicodechar{ᵢ}{\textsubscript{i}}
+\newunicodechar{∏}{\ensuremath{\prod}}\newunicodechar{∑}{\ensuremath{\sum}}\newunicodechar{√}{\ensuremath{\surd}}\newunicodechar{≈}{\ensuremath{\approx}}\newunicodechar{→}{\ensuremath{\rightarrow}}\newunicodechar{′}{\ensuremath{{}^{\prime}}}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=center,inner sep=0] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{assets/media/cover_frame.jpg}};
+\begin{scope}[shift={(current page.north west)},x=1bp,y=-1bp]
+\node[font=\bfseries\fontsize{16}{19}\selectfont] at (297.64,131) {TRƯỜNG ĐẠI HỌC SƯ PHẠM};
+\node[font=\bfseries\fontsize{16}{19}\selectfont] at (297.64,159) {ĐẠI HỌC ĐÀ NẴNG};
+\node[font=\bfseries\fontsize{16}{19}\selectfont] at (297.64,187) {KHOA TOÁN TIN};
+\node[font=\fontsize{16}{19}\selectfont] at (297.64,215) {—oOo—};
+\node[inner sep=0] at (297.64,286) {\includegraphics[width=81.7bp]{assets/media/image1.png}};
+\node[font=\bfseries\fontsize{17}{21}\selectfont] at (297.64,379) {BÁO CÁO KẾT THÚC HỌC PHẦN};
+\node[font=\bfseries\fontsize{29}{34}\selectfont] at (297.64,433) {KHAI PHÁ DỮ LIỆU};
+\node[anchor=west,inner sep=0,font=\bfseries\fontsize{11.5}{15}\selectfont] at (145,525) {\begin{tabular}{@{}p{137bp}l@{}}
+\textit{Giảng viên hướng dẫn:}&TS. Nguyễn Thị Ngọc Anh\\[7bp]
+\textit{Sinh viên thực hiện:}&Nguyễn Quốc Khánh\\[7bp]
+\textit{Mã sinh viên:}&3120224074\\[7bp]
+\textit{Lớp sinh hoạt:}&24CNTT2
+\end{tabular}};
+\node[font=\bfseries\fontsize{13}{16}\selectfont] at (297.64,607) {Đà Nẵng, tháng 12 năm 2026};
+\end{scope}
+\end{tikzpicture}
+\null
+\end{titlepage}
+\pagenumbering{arabic}
+\begin{center}\Large\bfseries MỤC LỤC\end{center}
+\begingroup\fontsize{10.5}{12.5}\selectfont\setlength{\parskip}{0pt}
+\tocrow{0pt}{\textbf{PHẦN I. LÝ THUYẾT}}{phux1ea7n-i.-luxfd-thuyux1ebft-1}
+\tocrow{0pt}{\textbf{I. Khai phá dữ liệu}}{i.-khai-phuxe1-dux1eef-liux1ec7u}
+\tocrow{0pt}{\textbf{II. Quy trình khai phá dữ liệu}}{ii.-quy-truxecnh-khai-phuxe1-dux1eef-liux1ec7u}
+\tocrow{0.9em}{II.4. Example và Exercise 3.2.1}{KPDL_TOC_004}
+\tocrow{0pt}{\textbf{III. Kho dữ liệu}}{iii.-kho-dux1eef-liux1ec7u}
+\tocrow{0pt}{\textbf{IV. Học máy}}{iv.-hux1ecdc-muxe1y-1}
+\tocrow{0pt}{\textbf{V. Phân lớp (Classification)}}{v.-phuxe2n-lux1edbp-classification-1}
+\tocrow{0pt}{\textbf{VI. Thuật toán K-nearest neighbors (KNN)}}{vi.-thuux1eadt-touxe1n-k-nearest-neighbors-knn-1}
+\tocrow{0pt}{\textbf{VII. Thuật toán Naive Bayes}}{vii.-thuux1eadt-touxe1n-naive-bayes}
+\tocrow{0pt}{\textbf{VIII. Cây quyết định ID3 và C4.5}}{viii.-cuxe2y-quyux1ebft-ux111ux1ecbnh-id3-vuxe0-c4.5-1}
+\tocrow{0pt}{\textbf{IX. Phân cụm}}{ix.-phuxe2n-cux1ee5m-1}
+\tocrow{0pt}{\textbf{X. Thuật toán K-means}}{x.-thuux1eadt-touxe1n-k-means}
+\tocrow{0pt}{\textbf{XI. Luật kết hợp}}{xi.-luux1eadt-kux1ebft-hux1ee3p-1}
+\tocrow{0pt}{\textbf{XII. Đánh giá mô hình}}{xii.-ux111uxe1nh-giuxe1-muxf4-huxecnh-1}
+\tocrow{0pt}{\textbf{PHẦN II. THỰC HÀNH}}{phux1ea7n-ii.-thux1ef1c-huxe0nh-1}
+\tocrow{0pt}{\textbf{Ex1. KNN một chiều}}{ex1.-knn-mux1ed9t-chiux1ec1u}
+\tocrow{0pt}{\textbf{Ex2a. KNN hai chiều}}{ex2a.-knn-hai-chiux1ec1u}
+\tocrow{0pt}{\textbf{Ex2b. KNN chia tập 80/20}}{ex2b.-knn-chia-tux1eadp-8020}
+\tocrow{0pt}{\textbf{Ex3. KNN trên Iris: so sánh hai và bốn thuộc tính}}{ex3.-knn-truxean-iris-so-suxe1nh-hai-vuxe0-bux1ed1n-thuux1ed9c-tuxednh}
+\tocrow{0pt}{\textbf{Ex4. Naive Bayes với thuộc tính nhị phân}}{ex4.-naive-bayes-vux1edbi-thuux1ed9c-tuxednh-nhux1ecb-phuxe2n}
+\tocrow{0pt}{\textbf{Ex5. Naive Bayes: dự đoán Play Tennis}}{ex5.-naive-bayes-dux1ef1-ux111ouxe1n-play-tennis}
+\tocrow{0pt}{\textbf{Ex6. Cây quyết định: Entropy và Gain}}{ex6.-cuxe2y-quyux1ebft-ux111ux1ecbnh-entropy-vuxe0-gain}
+\tocrow{0pt}{\textbf{Ex7. Cây quyết định: Gini trên khách hàng}}{ex7.-cuxe2y-quyux1ebft-ux111ux1ecbnh-gini-truxean-khuxe1ch-huxe0ng}
+\tocrow{0pt}{\textbf{Ex8. Cây quyết định: thuộc tính liên tục}}{ex8.-cuxe2y-quyux1ebft-ux111ux1ecbnh-thuux1ed9c-tuxednh-liuxean-tux1ee5c}
+\tocrow{0pt}{\textbf{K-means (Ex7 trong đề): 8 điểm, k = 3}}{k-means-ex7-trong-ux111ux1ec1-8-ux111iux1ec3m-mathbfkmathbfmathbf3}
+\tocrow{0pt}{\textbf{Luật kết hợp (Ex8 và Ex9 trong đề)}}{luux1eadt-kux1ebft-hux1ee3p-ex8-vuxe0-ex9-trong-ux111ux1ec1}
+\tocrow{0pt}{\textbf{Ex10. Apriori: sinh ứng viên 4-itemset}}{ex10.-apriori-sinh-ux1ee9ng-viuxean-4-itemset}
+\tocrow{0pt}{\textbf{PHẦN III. CHƯƠNG TRÌNH ỨNG DỤNG THỰC TẾ}}{phux1ea7n-iii.-chux1b0ux1a1ng-truxecnh-ux1ee9ng-dux1ee5ng-thux1ef1c-tux1ebf}
+\tocrow{0pt}{\textbf{1. Mô tả bài toán}}{muxf4-tux1ea3-buxe0i-touxe1n}
+\tocrow{0pt}{\textbf{2. Mô tả dữ liệu}}{muxf4-tux1ea3-dux1eef-liux1ec7u}
+\tocrow{0pt}{\textbf{3. Mô tả hệ thống được cài đặt}}{muxf4-tux1ea3-hux1ec7-thux1ed1ng-ux111ux1b0ux1ee3c-cuxe0i-ux111ux1eb7t}
+\tocrow{0pt}{\textbf{4. Kết quả và phân tích}}{kux1ebft-quux1ea3-vuxe0-phuxe2n-tuxedch}
+\tocrow{0.9em}{4.4. Minh chứng kiểm thử}{KPDL_TOC_033}
+\tocrow{0pt}{\textbf{5. Kết luận}}{kux1ebft-luux1eadn}
+\tocrow{0pt}{\textbf{6. Tài liệu tham khảo}}{tuxe0i-liux1ec7u-tham-khux1ea3o}
+\tocrow{0pt}{\textbf{PHỤ LỤC}}{phux1ee5-lux1ee5c-1}
+\tocrow{0pt}{\textbf{Phụ lục A. Phạm vi, quy ước và đối chiếu yêu cầu}}{phux1ee5-lux1ee5c-a.-phux1ea1m-vi-quy-ux1b0ux1edbc-vuxe0-ux111ux1ed1i-chiux1ebfu-yuxeau-cux1ea7u}
+\tocrow{0pt}{\textbf{Phụ lục B. Hướng dẫn chạy mã nguồn}}{phux1ee5-lux1ee5c-b.-hux1b0ux1edbng-dux1eabn-chux1ea1y-muxe3-nguux1ed3n}
+\tocrow{0.9em}{Phụ lục B.1. Minh chứng chạy bài tập}{KPDL_TOC_039}
+\tocrow{0pt}{\textbf{Phụ lục C. Công thức sử dụng}}{phux1ee5-lux1ee5c-c.-cuxf4ng-thux1ee9c-sux1eed-dux1ee5ng}
+\endgroup
+\clearpage
+\section{PHẦN I. LÝ THUYẾT}\label{phux1ea7n-i.-luxfd-thuyux1ebft-1}
+
+\subsection{I. Khai phá dữ liệu}\label{i.-khai-phuxe1-dux1eef-liux1ec7u}
+
+\paragraph{1. Khái niệm}\label{khuxe1i-niux1ec7m}
+
+Khai phá dữ liệu (Data Mining) là quá trình dùng các phương pháp tính toán để tìm ra mẫu, mối liên hệ hoặc mô hình có ích từ dữ liệu. Khác với một báo cáo chỉ thống kê doanh thu, khai phá dữ liệu có thể giúp tìm ra nhóm khách hàng có cách mua sắm tương tự, từ đó hỗ trợ quyết định kinh doanh. Kết quả cần được kiểm tra trên dữ liệu phù hợp trước khi sử dụng.
+
+\paragraph{2. Các lĩnh vực liên quan}\label{cuxe1c-lux129nh-vux1ef1c-liuxean-quan}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2900}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7100}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Lĩnh vực}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Vai trò}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Cơ sở dữ liệu & Lưu trữ, truy vấn, tích hợp và cung cấp dữ liệu đầu vào. \\
+Xác suất, thống kê & Ước lượng, phân tích tương quan, đánh giá sai số và độ tin cậy. \\
+Học máy & Học mô hình phân lớp, hồi quy hoặc phân cụm từ dữ liệu. \\
+Trí tuệ nhân tạo & Kết hợp mô hình và tri thức để hỗ trợ suy luận, quyết định. \\
+Trực quan hóa & Phát hiện xu hướng, ngoại lệ và diễn giải kết quả. \\
+Tính toán phân tán & Chia tải xử lý khi dữ liệu lớn hoặc cần tính toán song song. \\
+\end{longtable}
+
+\paragraph{3. Các nhiệm vụ}\label{cuxe1c-nhiux1ec7m-vux1ee5}
+
+Phân lớp dự đoán nhãn rời rạc; hồi quy dự đoán đại lượng số; phân cụm nhóm các đối tượng chưa có nhãn; luật kết hợp phát hiện các mục xuất hiện cùng nhau; phát hiện bất thường tìm những quan sát khác biệt với phần lớn dữ liệu. Hai nhóm mục tiêu thường gặp là dự đoán và mô tả.
+
+\Needspace{3\baselineskip}
+\textbf{Mối liên hệ giữa nhiệm vụ và dữ liệu đầu vào}
+
+Phân lớp cần nhãn có sẵn; hồi quy cần biến mục tiêu dạng số; phân cụm có thể bắt đầu với dữ liệu chưa có nhãn. Luật kết hợp làm việc trên tập giao dịch và không yêu cầu một thuộc tính đích duy nhất. Khi cần dự báo loại hoa từ kích thước, chọn phân lớp. Khi chỉ muốn khám phá nhóm hoa tương tự, chọn phân cụm. Cùng một bảng dữ liệu có thể phục vụ nhiều mục tiêu nhưng cần tiêu chí đánh giá khác nhau.
+
+\subsubsection{I. Khai phá dữ liệu (tiếp theo)}\label{i.-khai-phuxe1-dux1eef-liux1ec7u-tiux1ebfp-theo-1}
+
+\paragraph{4. Ứng dụng thực tế}\label{ux1ee9ng-dux1ee5ng-thux1ef1c-tux1ebf}
+
+\begin{itemize}
+\item
+  Thương mại: phân tích hóa đơn để tìm các sản phẩm thường đi cùng nhau. Kết quả giúp đề xuất sản phẩm hoặc bố trí gian hàng.
+\item
+  Giáo dục: từ điểm thành phần và số buổi học, xây dựng mô hình dự báo nguy cơ không đạt môn. Kết quả chỉ nên dùng như tín hiệu hỗ trợ sinh viên.
+\item
+  Sản xuất: dữ liệu nhiệt độ, độ rung của máy giúp phát hiện dấu hiệu vận hành khác thường để lên kế hoạch kiểm tra thiết bị.
+\item
+  Y tế: dùng dữ liệu đã gán nhãn để nghiên cứu mô hình hỗ trợ sàng lọc. Cần kiểm định độc lập, bảo vệ dữ liệu và không thay thế chuyên gia.
+\end{itemize}
+
+\paragraph{5. Vai trò trong công nghiệp 4.0}\label{vai-truxf2-trong-cuxf4ng-nghiux1ec7p-4.0}
+
+Cảm biến IoT, phần mềm quản lý và các hệ thống trực tuyến tạo ra dữ liệu liên tục. Khai phá dữ liệu giúp chuyển dữ liệu này thành thông tin phục vụ bảo trì, quản lý tồn kho, kiểm soát chất lượng và tối ưu dịch vụ. Ví dụ, nhà máy có thể dùng lịch sử lỗi và dữ liệu cảm biến để phát hiện nguy cơ hư hỏng, thay vì chờ đến khi máy ngừng hoạt động. Độ tin cậy của kết quả phụ thuộc dữ liệu và cách đánh giá, không phải cứ nhiều dữ liệu là tốt.
+
+\paragraph{6. Phân biệt với tìm kiếm thông thường}\label{phuxe2n-biux1ec7t-vux1edbi-tuxecm-kiux1ebfm-thuxf4ng-thux1b0ux1eddng}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2400}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3800}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3800}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tiêu chí}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tìm kiếm}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Khai phá dữ liệu}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Mục tiêu & Lấy thông tin thỏa điều kiện đã biết & Tìm quy luật hoặc dự đoán \\
+Đầu vào & Câu truy vấn, từ khóa & Dữ liệu và mục tiêu phân tích \\
+Kết quả & Các bản ghi phù hợp & Mẫu, luật, mô hình \\
+Ví dụ & Tìm đơn hàng có giá trên 500 nghìn & Tìm nhóm sản phẩm thường được mua chung \\
+\end{longtable}
+
+\subsection{II. Quy trình khai phá dữ liệu}\label{ii.-quy-truxecnh-khai-phuxe1-dux1eef-liux1ec7u}
+
+\paragraph{1. Mô hình tổng quan}\label{muxf4-huxecnh-tux1ed5ng-quan}
+
+Dữ liệu nguồn \(\rightarrow\) Chọn lọc \(\rightarrow\) Làm sạch, tích hợp\\
+\(\rightarrow\) Biến đổi \(\rightarrow\) Khai phá \(\rightarrow\) Đánh giá và trình bày tri thức
+
+Đây là một quy trình có tính lặp: nếu kết quả không đáng tin cậy, có thể quay về bước xử lý hoặc chọn dữ liệu. Ví dụ xuyên suốt là bài toán phân lớp hoa Iris.
+
+\paragraph{2. Nhiệm vụ từng bước}\label{nhiux1ec7m-vux1ee5-tux1eebng-bux1b0ux1edbc}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2400}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3800}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3800}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Bước}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Nhiệm vụ}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ví dụ Iris}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Chọn lọc & Xác định dữ liệu và mục tiêu & Chọn 150 mẫu và bốn kích thước hoa \\
+Làm sạch & Xử lý thiếu, lỗi, trùng lặp theo ngữ cảnh & Kiểm tra NaN, miền giá trị, nhãn \\
+Tích hợp & Hợp nhất nguồn, thống nhất đơn vị & Đưa kích thước về cm \\
+Biến đổi & Chuẩn hóa, giảm chiều & Z-score, chọn PL và PW \\
+Khai phá & Áp dụng thuật toán & KNN dự đoán loài hoa \\
+Đánh giá & Kiểm tra mô hình & Ma trận nhầm lẫn trên tập test \\
+Trình bày & Diễn giải kết quả và giới hạn & Biểu đồ phân tách các loài \\
+\end{longtable}
+
+\paragraph{3. Tiền xử lý dữ liệu}\label{tiux1ec1n-xux1eed-luxfd-dux1eef-liux1ec7u}
+
+Tiền xử lý giải quyết dữ liệu thiếu, nhiễu, khác đơn vị, dư thừa hoặc không liên quan. Có thể điền giá trị thiếu bằng trung vị (thuộc tính số), mode (thuộc tính phân loại), loại bỏ bản ghi không hợp lệ nếu có căn cứ, và chuẩn hóa thang đo. Các tham số biến đổi phải được ước lượng trên tập huấn luyện khi đánh giá phân lớp, tránh dùng thông tin từ tập kiểm thử.
+
+\Needspace{3\baselineskip}
+\textbf{II.3. Minh họa các thao tác tiền xử lý dữ liệu}
+
+Không nên đưa dữ liệu thô vào mô hình ngay. Trước khi lựa chọn thuật toán, cần xác định cột nào là đặc trưng, cột nào là nhãn và kiểm tra chất lượng từng cột. Ví dụ dưới đây minh họa một bảng dữ liệu học tập do người viết tự xây dựng, không phải dữ liệu Iris.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Mã mẫu}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Điểm giữa kỳ}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Số buổi vắng}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Nhãn}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 6 & 1 & Đạt \\
+2 & 8 & 0 & Đạt \\
+3 & Thiếu & 2 & Đạt \\
+4 & 4 & 4 & Không đạt \\
+5 & 12 & 3 & Không đạt \\
+6 & 5 & 3 & Không đạt \\
+\end{longtable}
+
+\Needspace{3\baselineskip}
+\textbf{Bước 1. Kiểm tra miền giá trị và xử lý thiếu}
+
+Điểm giữa kỳ phải nằm trong {[}0, 10{]}. Giá trị 12 cần kiểm tra lại nguồn, không tự kết luận là 10. Trong ví dụ, coi giá trị này là thiếu. Trung vị của bốn điểm hợp lệ 4, 5, 6, 8 bằng (5 + 6)/2 = 5,5. Nếu chia dữ liệu train/test, trung vị chỉ tính từ train.
+
+\Needspace{3\baselineskip}
+\textbf{Bước 2. Chuẩn hóa dữ liệu}
+
+Sau khi điền 5,5 vào hai vị trí thiếu, min = 4, max = 8. Điểm 6 được biến đổi Min-Max thành (6 − 4)/(8 − 4) = 0,5; điểm 8 thành 1. Điểm và số buổi vắng có đơn vị khác nhau, chuẩn hóa giúp khoảng cách không bị một thang đo chi phối.
+
+\Needspace{3\baselineskip}
+\textbf{Bước 3. Chọn thuộc tính và kiểm tra nhãn}
+
+Mã mẫu chỉ dùng để nhận diện, không dùng làm đặc trưng phân lớp. Hai thuộc tính số được giữ lại; nhãn Đạt/Không đạt không đưa vào vector đầu vào. Nếu muốn chọn thuộc tính dựa trên nhãn, chỉ thực hiện trên train để tránh rò rỉ dữ liệu.
+
+\Needspace{3\baselineskip}
+\textbf{Kết quả}
+
+Tiền xử lý thay đổi cách biểu diễn dữ liệu, nhưng không tự tạo ra nhãn mới. Dữ liệu sau xử lý cần được lưu cùng quy tắc biến đổi để có thể áp dụng cho đối tượng mới. Đối với Iris ở Chương 3, các công việc tương ứng là kiểm tra cấu trúc, tính Pearson, Fisher Score, PCA và chuẩn hóa.
+
+\subsubsection{II. Lựa chọn, trích xuất và giảm chiều}\label{ii.-lux1ef1a-chux1ecdn-truxedch-xuux1ea5t-vuxe0-giux1ea3m-chiux1ec1u-1}
+
+\paragraph{Feature Selection và Feature Extraction}\label{feature-selection-vuxe0-feature-extraction}
+
+Feature Selection giữ lại một tập con các thuộc tính ban đầu. Ví dụ từ Iris có SL, SW, PL, PW, giữ PL và PW. Ý nghĩa và đơn vị vẫn là kích thước cánh hoa. Feature Extraction tạo thuộc tính mới từ các thuộc tính ban đầu; PCA tạo các thành phần chính là tổ hợp tuyến tính. Feature Reduction là mục tiêu giảm số chiều, có thể đạt qua cả hai hướng.
+
+\(X_{n \times d} \rightarrow X\lbrack:,J\rbrack_{n \times k}\) (Selection)\\
+\(X_{n \times d} \rightarrow ZW_{k} \in \mathbb{R}^{n \times k}\) (Extraction)
+
+Fisher Score sử dụng nhãn lớp để đo độ phân tán giữa các lớp so với độ phân tán trong lớp. Với thuộc tính \(j\):
+
+\[F_{j} = \frac{\sum_{c}^{}n_{c}\left( \mu_{cj} - \mu_{j} \right)^{2}}{\sum_{c}^{}{\sum_{i:y_{i} = c}^{}\left( x_{ij} - \mu_{cj} \right)^{2}}}.\]
+
+Giá trị cao thường có lợi cho phân lớp, nhưng không đảm bảo kết hợp các thuộc tính có tính bổ trợ. Pearson đo tương quan tuyến tính; nếu hai thuộc tính có \(|r|\) gần 1, có thể chứa thông tin trùng lặp. Không nên tự động bỏ một thuộc tính chỉ vì tương quan cao.
+
+\paragraph{SVD và PCA}\label{svd-vuxe0-pca}
+
+SVD (Singular Value Decomposition) phân rã ma trận \(A = U\Sigma V^{T}\). Giữ \(k\) giá trị kỳ dị lớn nhất cho xấp xỉ hạng \(k\): \(A_{k} = U_{k}\Sigma_{k}V_{k}^{T}\). PCA tìm các phương trực giao có phương sai lớn nhất. Nếu \(Z\) đã được trừ trung bình, \(C = Z^{T}Z/(n - 1)\); các vector riêng của \(C\) tương ứng với các cột của \(V\) trong SVD của \(Z\); \(\lambda_{i} = \sigma_{i}^{2}/(n - 1)\).
+
+\[\text{Energy}(k) = \frac{\sum_{i = 1}^{k}\lambda_{i}}{\sum_{i = 1}^{d}\lambda_{i}}.\]
+
+Khi cần giữ 95\% phương sai, chọn \(k\) nhỏ nhất có Energy ít nhất 0,95. PCA không sử dụng nhãn nên phương có phương sai lớn nhất chưa chắc là phương phân lớp tốt nhất.
+
+\subsubsection{II.3. Ví dụ PCA tính thủ công}\label{ii.3.-vuxed-dux1ee5-pca-tuxednh-thux1ee7-cuxf4ng}
+
+\paragraph{Ví dụ tự xây dựng: giảm từ hai chiều xuống một chiều}\label{vuxed-dux1ee5-tux1ef1-xuxe2y-dux1ef1ng-giux1ea3m-tux1eeb-hai-chiux1ec1u-xuux1ed1ng-mux1ed9t-chiux1ec1u}
+
+Xét ba mẫu hai chiều \(X = \begin{bmatrix}
+1 & 2 \\
+2 & 4 \\
+3 & 6
+\end{bmatrix}\). Ta minh họa PCA bằng phép trừ trung bình (không chia độ lệch chuẩn) để thấy rõ cách rút từ hai chiều xuống một chiều.
+
+\[\mu = (2,4),\quad Z = \begin{bmatrix}
+ - 1 & - 2 \\
+0 & 0 \\
+1 & 2
+\end{bmatrix},\quad C = \frac{Z^{T}Z}{2} = \begin{bmatrix}
+1 & 2 \\
+2 & 4
+\end{bmatrix}.\]
+
+Tìm trị riêng:
+
+\[\det(C - \lambda I) = (1 - \lambda)(4 - \lambda) - 4 = \lambda(\lambda - 5) = 0.\]
+
+Vậy \(\lambda_{1} = 5,\lambda_{2} = 0\). Vector riêng chuẩn hóa của trị riêng lớn nhất là \(w_{1} = (1,2)^{T}/\sqrt{5}\), do \(C(1,2)^{T} = 5(1,2)^{T}\). Chiếu dữ liệu lên \(w_{1}\):
+
+\[t = Zw_{1} = \begin{bmatrix}
+ - \sqrt{5} \\
+0 \\
+\sqrt{5}
+\end{bmatrix} \approx ( - 2.2361,0,2.2361)^{T}.\]
+
+Energy bằng \(5/(5 + 0) = 100\%\). Chỉ cần lưu một tọa độ cho mỗi mẫu. Khôi phục \(\widehat{X} = tw_{1}^{T} + \mu\), thu lại chính xác \(X\) do ba điểm thẳng hàng.
+
+\paragraph{Đối chiếu code}\label{ux111ux1ed1i-chiux1ebfu-code}
+
+\texttt{\ PCA\_MinhHoa.py} tính ra ma trận hiệp phương sai \(\left\lbrack \lbrack 1,2\rbrack,\lbrack 2,4\rbrack \right\rbrack\), trị riêng \(\lbrack 5,0\rbrack\), PC1 \(\lbrack 0.447214,0.894427\rbrack\) và tọa độ \(\lbrack - 2.236068,0,2.236068\rbrack\). Kết quả khớp phép tính tay (dấu vector riêng có thể đổi). Trên Iris, sau Z-score, hai thành phần đầu giữ 95,8132\% phương sai; chi tiết có ở slide Chương 3.
+
+Ví dụ ba điểm ở trên là minh họa nguyên lý. Phần II.4 tiếp theo thực hiện hai bài 3.2.1 theo dữ kiện được ghi trong báo cáo tham khảo {[}9{]}. Bản dịch sáu trang của tài liệu gốc vẫn chưa thể thực hiện do thiếu tài liệu.
+
+\Needspace{3\baselineskip}
+\phantomsection\label{KPDL_TOC_004}{}\textbf{II.4. Example 3.2.1 -- PCA trên dữ liệu Gaussian}
+
+Yêu cầu (dữ kiện tham khảo {[}9{]}, trang PDF 8--9): sinh 500 vector hai chiều từ phân phối Gaussian có trung bình (0, 0). Thử hai ma trận hiệp phương sai S₁ và S₂, thực hiện PCA, tính tỷ lệ phương sai và vẽ các hướng thành phần chính. Dùng seed 74 để tái lập kết quả Python; không khẳng định đây là đề gốc giảng viên ấn định.
+
+S₁ = {[}{[}0,3; 0,2{]}, {[}0,2; 1,0{]}{]} S₂ = {[}{[}0,3; 0,2{]}, {[}0,2; 9,0{]}{]}
+
+\Needspace{3\baselineskip}
+\textbf{Bước 1. Xét ma trận hiệp phương sai lý thuyết}
+
+Với ma trận đối xứng cấp 2 C = {[}{[}a, b{]}, {[}b, d{]}{]}, phương trình đặc trưng là λ² − (a + d)λ + ad − b² = 0. Hai nghiệm bằng ((a + d) ± √((a − d)² + 4b²))/2. Trị riêng lớn nhất tương ứng hướng có phương sai lớn nhất.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1282}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1453}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1453}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1966}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1966}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1880}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ma trận}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Trace}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Det}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{λ₁}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{λ₂}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{PC1}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+S1 & 1.3000 & 0.2600 & 1.053113 & 0.246887 & 81.01\% \\
+S2 & 9.3000 & 2.6600 & 9.004595 & 0.295405 & 96.82\% \\
+\end{longtable}
+
+\Needspace{3\baselineskip}
+\textbf{Bước 2. Sinh mẫu và trung tâm hóa}
+
+Mỗi hàng của X là một quan sát. Tính μ = trung bình từng cột, Z = X − μ. Dùng C = ZᵀZ/N với N = 500, phù hợp quy ước ước lượng trong bài minh họa. Không Z-score ở ví dụ này vì mục tiêu là quan sát tác động của phương sai gốc theo từng trục.
+
+\Needspace{3\baselineskip}
+\textbf{Bước 3. Tính trị riêng và chiếu dữ liệu}
+
+Sắp trị riêng theo thứ tự giảm dần. W chứa các vector riêng chuẩn hóa và trực giao; Y = ZW. Tỷ lệ phương sai PCᵢ = λᵢ/Σλ × 100\%. Nếu giữ một chiều, sử dụng cột thứ nhất của Y. Phần bị bỏ là phương sai theo PC2, không phải tỷ lệ mẫu phân lớp sai.
+
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+rng = np.random.default_rng(74)
+X = rng.multivariate_normal([0, 0], S, 500)
+Z = X - X.mean(axis=0)
+C = Z.T @ Z / len(Z)
+w, W = np.linalg.eigh(C)
+order = np.argsort(w)[::-1]
+w, W = w[order], W[:, order]
+Y = Z @ W
+\end{Verbatim}
+
+\Needspace{3\baselineskip}
+\textbf{II.4.1. Example 3.2.1 -- kết quả chạy Python}
+
+Ma trận hiệp phương sai thực nghiệm không trùng tuyệt đối với S lý thuyết vì X được lấy mẫu ngẫu nhiên. Với seed 74 và 500 quan sát, chương trình thu được:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2066}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1901}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1901}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2066}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2066}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tập dữ liệu}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{λ₁}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{λ₂}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{PC1 (\%)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{PC2 (\%)}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+X₁ & 1,163114 & 0,242120 & 82,7701 & 17,2299 \\
+X₂ & 9,924359 & 0,290308 & 97,1579 & 2,8421 \\
+\end{longtable}
+
+Ví dụ tính tay đối chiếu X₁: tổng phương sai = 1,163114 + 0,242120 = 1,405234. Tỷ lệ PC1 = 1,163114/1,405234 × 100 ≈ 82,77\%. Tương tự với X₂, tỷ lệ PC1 ≈ 97,16\%.
+
+\begin{center}
+\includegraphics[width=6in,height=2.71579in]{assets/media/image2.png}\par\small
+\emph{Hình bổ sung 1. Hai tập 500 mẫu cùng các trục thành phần chính (chạy PCA\_321.py).}
+\end{center}
+
+\Needspace{3\baselineskip}
+\textbf{Nhận xét}
+
+Ở X₁, hai phương vẫn có mức biến thiên đáng kể. Nếu bỏ PC2 thì mất khoảng 17,23\% phương sai; muốn giữ 95\% cần hai chiều. Ở X₂, phương sai trên trục thứ hai lớn hơn rõ rệt, nên PC1 gần song song với trục X2. Chỉ giữ PC1 đã đạt 97,16\%, vượt ngưỡng 95\%.
+
+Các số trên không phải sao chép kết quả MATLAB hoặc kết quả của báo cáo tham khảo. Chúng là số liệu Python tái sinh với seed 74. Dấu vector riêng có thể đảo mà không làm thay đổi hướng PCA hay phương sai.
+
+\Needspace{3\baselineskip}
+\textbf{II.4.2. Exercise 3.2.1 -- PCA trên dữ liệu ba chiều có hai lớp}
+
+Yêu cầu (dữ kiện tham khảo {[}9{]}, trang PDF 9--12): sinh 400 vector ba chiều, 200 mẫu mỗi lớp, hai lớp dùng chung ma trận hiệp phương sai S. Thực hiện PCA trên toàn bộ 400 mẫu của từng trường hợp. Vẽ ba cặp thuộc tính gốc và ba cặp thành phần chính, so sánh mức độ phân biệt hai lớp khi giữ PC1 và PC2.
+
+S = {[}{[}0,3; 1; 1{]}, {[}1; 9; 1{]}, {[}1; 1; 9{]}{]}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1102}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3136}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3136}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2627}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tập}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Trung bình lớp 1}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Trung bình lớp 2}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Số mẫu/lớp}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+X₁ & (−6; 6; 6) & (6; 6; 6) & 200 \\
+X₂ & (−2; 0; 0) & (2; 0; 0) & 200 \\
+\end{longtable}
+
+\Needspace{3\baselineskip}
+\textbf{Bước 1. Giải thích từ dữ liệu đầu vào}
+
+Hai lớp khác nhau chủ yếu ở tọa độ thứ nhất. Trường hợp X₁ có khoảng cách hai tâm bằng 12, còn X₂ chỉ bằng 4. Phương sai nội lớp theo tọa độ thứ hai và thứ ba đều bằng 9. Vì PCA không dùng nhãn, có thể ưu tiên hai trục biến động lớn mà bỏ hướng phân biệt lớp.
+
+\Needspace{3\baselineskip}
+\textbf{Bước 2. Tính ma trận hiệp phương sai tổng thể kỳ vọng}
+
+Với hai lớp cân bằng và hiệp phương sai nội lớp S, hiệp phương sai hỗn hợp bằng S + (m₁ − m₂)(m₁ − m₂)ᵀ/4. Do đó phần phương sai giữa hai lớp được cộng vào phần tử đầu tiên của S.
+
+X₁: C₁₁ = 0,3 + 12²/4 = 36,3; X₂: C₁₁ = 0,3 + 4²/4 = 4,3.
+
+Các giá trị còn lại trong ma trận kỳ vọng không đổi. Vì 36,3 lớn hơn 9, PC1 của X₁ sẽ gần hướng X1. Trong X₂, 4,3 nhỏ hơn 9, hai thành phần chính đầu có thể không phản ánh hướng phân lớp. Đây là dự đoán trước khi chạy code.
+
+\Needspace{3\baselineskip}
+\textbf{Bước 3. Sinh dữ liệu và thực hiện PCA}
+
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+rng = np.random.default_rng(74)
+A = rng.multivariate_normal(m1, S, 200)
+B = rng.multivariate_normal(m2, S, 200)
+X = np.vstack([A, B])
+y = np.repeat([0, 1], 200)
+mean, C, w, W, energy, Y = pca(X)
+Y2 = Y[:, :2]  # chi giu PC1 va PC2
+\end{Verbatim}
+
+Nhãn y chỉ dùng để tô màu và đánh giá độ tách sau phép chiếu, không tham gia việc tính C hay vector riêng.
+
+\Needspace{3\baselineskip}
+\textbf{II.4.3. Exercise 3.2.1 -- trường hợp X₁}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1750}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2250}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Thành phần}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Trị riêng}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Phương sai (\%)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tích lũy (\%)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Độ tách d′}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+PC1 & 36,634770 & 67,7454 & 67,7454 & 15,9749 \\
+PC2 & 9,493578 & 17,5556 & 85,3011 & 0,2166 \\
+PC3 & 7,948762 & 14,6989 & 100,0000 & 0,0566 \\
+\end{longtable}
+
+PC1 có vector riêng xấp xỉ (0,9973; 0,0535; 0,0499). Vì hệ số đầu rất gần 1, PC1 chủ yếu giữ thông tin theo X1. Hai thành phần đầu giữ 85,3011\% phương sai.
+
+\begin{center}
+\includegraphics[width=6in,height=3.6in]{assets/media/image3.png}\par\small
+\emph{Hình bổ sung 2. X₁ trước PCA (hàng trên) và các cặp PC sau PCA (hàng dưới).}
+\end{center}
+
+\Needspace{3\baselineskip}
+\textbf{Đánh giá độ tách lớp}
+
+Dùng độ tách d′ = \textbar μ₀ − μ₁\textbar{} / √((s₀² + s₁²)/2) với trung bình và phương sai của hai lớp trên từng trục. Giá trị d′ lớn cho thấy hai tâm cách nhau nhiều so với độ phân tán nội lớp. PC1 có d′ ≈ 15,97, vượt xa PC2 và PC3. Trên hình PC1--PC2, hai nhóm vẫn tách biệt rõ. Khi chỉ giữ hai chiều, vẫn bảo toàn hướng phân biệt chính của trường hợp này.
+
+\Needspace{3\baselineskip}
+\textbf{II.4.4. Exercise 3.2.1 -- trường hợp X₂ và đối chiếu}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1750}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2250}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Thành phần}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Trị riêng}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Phương sai (\%)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tích lũy (\%)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Độ tách d′}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+PC1 & 10,056389 & 45,7941 & 45,7941 & 0,4035 \\
+PC2 & 7,984740 & 36,3603 & 82,1544 & 0,1201 \\
+PC3 & 3,918896 & 17,8456 & 100,0000 & 7,3207 \\
+\end{longtable}
+
+PC1 xấp xỉ (0,2652; 0,5711; 0,7769), không còn gần trục X1. PC3 xấp xỉ (0,9615; −0,2172; −0,1685), giữ phần lớn hướng tách lớp. Chỉ giữ PC1 và PC2 sẽ bỏ hướng quan trọng này.
+
+\begin{center}
+\includegraphics[width=6in,height=3.6in]{assets/media/image4.png}\par\small
+\emph{Hình bổ sung 3. X₂ trước PCA (hàng trên) và các cặp PC sau PCA (hàng dưới).}
+\end{center}
+
+Kết luận: X₁ giữ được hướng phân lớp khi giảm còn hai chiều dù năng lượng chỉ 85,30\%. X₂ giữ 82,15\% phương sai nhưng hai lớp chồng lấn rõ trên PC1--PC2. Điều này minh họa rằng phương sai lớn không đồng nghĩa với khả năng phân lớp tốt. Có thể cân nhắc phương pháp có giám sát khi nhãn là yếu tố quyết định.
+
+Mã nguồn bổ sung: PCA\_321.py, chạy bằng python PCA\_321.py; kết quả được lưu tại ket\_qua (CSV tọa độ, log và ba hình). Chưa có bản dịch gốc sáu trang; đây là lời giải độc lập dựa trên dữ kiện tham khảo.
+
+\subsection{III. Kho dữ liệu}\label{iii.-kho-dux1eef-liux1ec7u}
+
+\paragraph{1. Khái niệm và 2. phân biệt CSDL tác nghiệp}\label{khuxe1i-niux1ec7m-vuxe0-2.-phuxe2n-biux1ec7t-csdl-tuxe1c-nghiux1ec7p}
+
+Kho dữ liệu (Data Warehouse) là kho dữ liệu tích hợp theo chủ đề, lưu lịch sử và phục vụ phân tích, báo cáo. CSDL tác nghiệp phục vụ giao dịch thường ngày như thêm đơn hàng, cập nhật tồn kho.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2400}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3800}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3800}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tiêu chí}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{CSDL tác nghiệp}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Kho dữ liệu}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Mục tiêu & Xử lý giao dịch & Phân tích và quyết định \\
+Dữ liệu & Chi tiết, trạng thái hiện hành & Tích hợp, lịch sử \\
+Thao tác & Thêm, sửa, xóa thường xuyên & Nạp theo đợt, truy vấn tổng hợp \\
+Ví dụ & Ghi hóa đơn mới & Doanh thu theo quý, vùng, ngành hàng \\
+\end{longtable}
+
+\paragraph{3. Đặc tính}\label{ux111ux1eb7c-tuxednh}
+
+Hướng chủ đề (khách hàng, sản phẩm); tích hợp (thống nhất khóa, đơn vị); có yếu tố thời gian (so sánh nhiều kỳ); tương đối ổn định (không sửa từng giao dịch như OLTP).
+
+\paragraph{4. OLAP và OLTP}\label{olap-vuxe0-oltp}
+
+OLAP (Online Analytical Processing) hỗ trợ phân tích đa chiều. OLTP (Online Transaction Processing) xử lý giao dịch ngắn và đồng thời. Chẳng hạn, OLTP ghi nhận đơn sách, OLAP tổng hợp doanh số sách theo tháng. Các thao tác OLAP: roll-up tổng hợp lên mức cao, drill-down đi xuống chi tiết, slice cố định một chiều, dice lọc theo nhiều chiều, pivot đổi cách nhìn bảng.
+
+\subsubsection{III. Kiến trúc, xây dựng và mô hình hóa kho dữ liệu}\label{iii.-kiux1ebfn-truxfac-xuxe2y-dux1ef1ng-vuxe0-muxf4-huxecnh-huxf3a-kho-dux1eef-liux1ec7u}
+
+\paragraph{5. Kiến trúc và 6. quy trình xây dựng}\label{kiux1ebfn-truxfac-vuxe0-6.-quy-truxecnh-xuxe2y-dux1ef1ng}
+
+Hệ thống nguồn \(\rightarrow\) Vùng staging/ETL \(\rightarrow\) Kho dữ liệu \(\rightarrow\) OLAP/Data Mart \(\rightarrow\) Báo cáo
+
+Các nguồn có thể là CSDL bán hàng, tệp CSV hoặc hệ thống quản lý khách hàng. ETL trích xuất, làm sạch, tích hợp và nạp dữ liệu. Metadata mô tả định nghĩa cột, quy tắc biến đổi và nguồn gốc. Quy trình xây dựng gồm khảo sát yêu cầu, xác định mức chi tiết bảng sự kiện, chọn chiều, thiết kế lược đồ, triển khai ETL, kiểm thử và vận hành định kỳ.
+
+\paragraph{7. Mô hình hóa}\label{muxf4-huxecnh-huxf3a}
+
+Bảng fact chứa số đo và khóa ngoại, bảng dimension cung cấp ngữ cảnh. Ví dụ FactSales gồm DateID, ProductID, StoreID, Quantity, Revenue. DimDate, DimProduct, DimStore chứa thông tin chiều.
+
+\includegraphics[width=4.25in,height=1.21229in]{assets/media/image5.png}
+
+Hình: sơ đồ ngôi sao đơn giản cho doanh thu.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2900}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7100}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Lược đồ}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Đặc điểm}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Ngôi sao & Một fact nối trực tiếp với các dimension, truy vấn đơn giản. \\
+Bông tuyết & Dimension chuẩn hóa thành nhiều bảng, ví dụ Product nối Category. \\
+Chòm sao & Nhiều fact dùng chung dimension, ví dụ Sales và Inventory cùng dùng Date, Product. \\
+\end{longtable}
+
+\Needspace{3\baselineskip}
+\textbf{III.5--7. Ví dụ tổ chức kho dữ liệu và truy vấn OLAP}
+
+Xét hệ thống bán dụng cụ thể thao có bảng giao dịch ở nhiều cửa hàng. CSDL tác nghiệp cần ghi từng lần mua, còn kho dữ liệu phục vụ tổng hợp doanh thu theo thời gian, nhóm sản phẩm và khu vực. Chọn mức chi tiết (grain) của bảng fact là một dòng hàng trong hóa đơn.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2397}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3388}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4215}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Bảng}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Khóa}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Thuộc tính chính}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+FactSales & DateKey, ProductKey, StoreKey, LineID & Số lượng, doanh thu \\
+DimDate & DateKey & Ngày, tháng, quý, năm \\
+DimProduct & ProductKey & Tên, thương hiệu, nhóm \\
+DimStore & StoreKey & Tên, thành phố, khu vực \\
+\end{longtable}
+
+\Needspace{3\baselineskip}
+\textbf{So sánh ba cách mô hình hóa}
+
+Ngôi sao: FactSales liên kết trực tiếp với các chiều. Bông tuyết: DimProduct có khóa CategoryKey nối tới DimCategory, giúp giảm lặp danh mục. Chòm sao: có thêm FactInventory (tồn kho theo ngày và cửa hàng), dùng chung DimDate, DimProduct, DimStore. Không cộng trực tiếp số tồn kho cuối ngày qua các ngày nếu mục đích là tồn cuối kỳ.
+
+\Needspace{3\baselineskip}
+\textbf{Ví dụ các phép OLAP}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2231}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7769}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Thao tác}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Yêu cầu phân tích}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Roll-up & Từ doanh thu theo tháng lên doanh thu theo quý. \\
+Drill-down & Từ doanh thu theo năm xuống tháng, rồi ngày. \\
+Slice & Chỉ lấy năm 2026. \\
+Dice & Chọn quý IV, nhóm cầu lông và khu vực miền Trung. \\
+Pivot & Đổi hàng từ nhóm sản phẩm sang cửa hàng. \\
+\end{longtable}
+
+\Needspace{3\baselineskip}
+\textbf{Ví dụ truy vấn tổng hợp}
+
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+SELECT d.Year, d.Quarter, p.Category, SUM(f.Revenue) AS Revenue
+FROM FactSales f
+JOIN DimDate d ON f.DateKey = d.DateKey
+JOIN DimProduct p ON f.ProductKey = p.ProductKey
+GROUP BY d.Year, d.Quarter, p.Category;
+\end{Verbatim}
+
+Truy vấn trên là ví dụ minh họa cấu trúc, không phải kết quả từ một kho dữ liệu đã triển khai. Khi xây dựng thực tế, ETL phải kiểm tra khóa, dòng trùng, tiền tệ và quy tắc xử lý hàng hoàn trả trước khi nạp.
+
+\subsection{IV. Học máy}\label{iv.-hux1ecdc-muxe1y-1}
+
+\paragraph{1. Khái niệm}\label{khuxe1i-niux1ec7m-1}
+
+Học máy là cách xây dựng hệ thống có khả năng cải thiện dự đoán hoặc quyết định thông qua dữ liệu hay kinh nghiệm thay vì phải viết từng quy tắc xử lý. Ví dụ, mô hình học mối liên hệ giữa kích thước hoa và tên loài từ các mẫu đã biết.
+
+\paragraph{2. Các cơ chế học}\label{cuxe1c-cux1a1-chux1ebf-hux1ecdc}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2400}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3800}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3800}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Cơ chế}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Đặc trưng}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ví dụ}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Có giám sát & Dữ liệu huấn luyện có nhãn hoặc giá trị đích & KNN phân lớp Iris; hồi quy giá nhà \\
+Không giám sát & Không có nhãn đích, tìm cấu trúc trong dữ liệu & K-means nhóm khách hàng \\
+Bán giám sát & Kết hợp ít mẫu có nhãn với nhiều mẫu chưa gán nhãn & Phân loại ảnh khi thiếu nhãn \\
+Tăng cường & Tác nhân chọn hành động, nhận phần thưởng và học chiến lược & Điều phối tác vụ mô phỏng \\
+\end{longtable}
+
+\paragraph{3. Liên hệ với khai phá dữ liệu}\label{liuxean-hux1ec7-vux1edbi-khai-phuxe1-dux1eef-liux1ec7u}
+
+Học máy cung cấp nhiều thuật toán cho bước khai phá; khai phá dữ liệu còn bao gồm việc lựa chọn dữ liệu, xử lý, đánh giá và giải thích tri thức. Không phải nhiệm vụ khai phá nào cũng yêu cầu mô hình dự đoán; luật kết hợp là ví dụ tìm mẫu mô tả.
+
+\paragraph{4. Ứng dụng}\label{ux1ee9ng-dux1ee5ng}
+
+Nhận dạng thư rác, phân loại văn bản, gợi ý hàng hóa, dự báo nhu cầu, phát hiện lỗi sản phẩm. Cần phân biệt tập huấn luyện và tập đánh giá; mô hình có thể học quá mức nếu quá phức tạp so với dữ liệu.
+
+\Needspace{3\baselineskip}
+\textbf{Ví dụ phân biệt các cơ chế học}
+
+Học có giám sát: huấn luyện trên mẫu hoa đã biết loài, dự đoán loài của hoa mới. Học không giám sát: bỏ nhãn loài và chia các mẫu thành cụm theo kích thước. Học bán giám sát: chỉ một phần mẫu có nhãn, sử dụng thêm dữ liệu chưa gán nhãn để cải thiện mô hình. Học tăng cường: tác nhân chọn hành động, nhận phần thưởng hoặc phản hồi và điều chỉnh chính sách để đạt mục tiêu lâu dài. Khác với phân lớp thông thường, học tăng cường phải xét hệ quả của chuỗi hành động.
+
+\subsection{V. Phân lớp (Classification)}\label{v.-phuxe2n-lux1edbp-classification-1}
+
+\paragraph{1--2. Khái niệm và mục đích}\label{khuxe1i-niux1ec7m-vuxe0-mux1ee5c-ux111uxedch}
+
+Phân lớp là bài toán học có giám sát, học ánh xạ \(f:X \rightarrow Y\) với \(Y\) là tập các nhãn rời rạc. Mục tiêu là dự đoán nhãn cho đối tượng chưa biết, đồng thời kiểm tra khả năng khái quát trên dữ liệu chưa dùng để huấn luyện.
+
+\paragraph{3. Thuật ngữ}\label{thuux1eadt-ngux1eef}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2900}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7100}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Thuật ngữ}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ý nghĩa}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Instance/Sample & Một đối tượng hoặc dòng dữ liệu. \\
+Label & Nhãn lớp của một mẫu. \\
+Training dataset & Tập dùng xây dựng mô hình và tham số tiền xử lý. \\
+Testing dataset & Tập giữ riêng để đánh giá. \\
+Feature extraction & Tạo đặc trưng mới, ví dụ PC1. \\
+Feature selection & Chọn tập con đặc trưng có sẵn. \\
+Feature reduction & Giảm số chiều biểu diễn. \\
+Ground truth & Nhãn tham chiếu dùng để đối chiếu. \\
+\end{longtable}
+
+\paragraph{4. Quy trình}\label{quy-truxecnh}
+
+Dữ liệu gán nhãn \(\rightarrow\) chia train/test \(\rightarrow\) fit tiền xử lý và mô hình trên train\\
+\(\rightarrow\) biến đổi test \(\rightarrow\) dự đoán \(\rightarrow\) confusion matrix
+
+\paragraph{5. Ví dụ}\label{vuxed-dux1ee5}
+
+Iris có 150 mẫu, ba lớp hoa, mỗi lớp 50 mẫu. Đầu vào là bốn kích thước tính bằng cm, đầu ra là nhãn setosa, versicolor hoặc virginica. Nhiệm vụ là dự đoán loài cho mẫu hoa mới. Có thể so sánh KNN với hai đặc trưng PL, PW và với đầy đủ bốn đặc trưng.
+
+\Needspace{3\baselineskip}
+\textbf{Mô hình đầu vào và đầu ra của bài toán phân lớp}
+
+Ví dụ một mẫu Iris x = (5,1; 3,5; 1,4; 0,2) gồm bốn feature số; y là nhãn setosa. Tập train gồm cặp (x, y), tập test cũng có nhãn nhưng được giữ lại để so sánh sau dự đoán. Khi đưa hoa mới vào chương trình, chỉ nhập x; mô hình trả về nhãn dự đoán. Ground truth là nhãn tham chiếu để kiểm tra kết quả, không phải nhãn do mô hình tự sinh.
+
+\subsection{VI. Thuật toán K-nearest neighbors (KNN)}\label{vi.-thuux1eadt-touxe1n-k-nearest-neighbors-knn-1}
+
+\paragraph{1. Ý tưởng và 2. quy trình}\label{uxfd-tux1b0ux1edfng-vuxe0-2.-quy-truxecnh}
+
+KNN không xây dựng cây hay mô hình tham số trước. Khi nhận điểm \(q\), tính khoảng cách đến các mẫu huấn luyện, chọn \(k\) láng giềng gần nhất và bỏ phiếu. Với khoảng cách Euclid:
+
+\[d\left( q,x_{i} \right) = \sqrt{\sum_{j = 1}^{d}\left( q_{j} - x_{ij} \right)^{2}},\quad\quad\widehat{y} = arg\max_{c}\sum_{i \in N_{k}(q)}^{}\mathbf{1}\left( y_{i} = c \right).\]
+
+Các bước: (1) chọn \(k\), (2) tính khoảng cách, (3) sắp tăng và lấy \(k\) mẫu, (4) đếm số phiếu và kết luận. Nếu thuộc tính có đơn vị rất khác nhau, nên chuẩn hóa; \(k\) phải không vượt số mẫu huấn luyện.
+
+\paragraph{3. Mã giả}\label{muxe3-giux1ea3}
+
+\begin{quote}
+\begin{verbatim}
+KNN(X, y, q, k):
+    distances = [(distance(q, X[i]), i) for i]
+    sort distances ascending, then by original index
+    neighbors = first k entries
+    count labels of neighbors
+    return label with most votes
+\end{verbatim}
+\end{quote}
+
+\paragraph{4--5. Ví dụ và chương trình}\label{vuxed-dux1ee5-vuxe0-chux1b0ux1a1ng-truxecnh}
+
+Ex1, Ex2 và Ex3 ở Phần II trình bày bảng khoảng cách, lựa chọn \(k\) và kết quả. Các file \hspace{0pt}\nolinkurl{Ex01_KNN_1D.py}, \hspace{0pt}\nolinkurl{Ex02a_KNN_2D.py}, \hspace{0pt}\nolinkurl{Ex02b_KNN_80_20.py}, \hspace{0pt}\nolinkurl{Ex03_KNN_Iris.py} dùng chung hàm tự cài đặt trong \texttt{\ common.py}.
+
+\paragraph{6. Ưu và nhược điểm}\label{ux1b0u-vuxe0-nhux1b0ux1ee3c-ux111iux1ec3m}
+
+Dễ hiểu, áp dụng được với ranh giới phân lớp phi tuyến, không tốn thời gian huấn luyện phức tạp. Tuy nhiên, mỗi lần dự đoán phải so khoảng cách với nhiều mẫu, nhạy với nhiễu, thang đo và lựa chọn \(k\). Dữ liệu nhiều chiều làm khoảng cách kém phân biệt. Khi có lớp mất cân bằng, bỏ phiếu đa số có thể thiên lệch.
+
+\Needspace{3\baselineskip}
+\textbf{VI.4--5. Minh họa chi tiết cơ chế bỏ phiếu KNN}
+
+Ví dụ Ex1 của đề có một đặc trưng số và hai nhãn +, −. Điểm cần dự đoán z = 5,0. Tính khoảng cách tuyệt đối giữa z và từng mẫu; khi khoảng cách bằng nhau, lấy mẫu có ID nhỏ hơn trước. Cách này được cài đặt ổn định trong common.py.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1681}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2773}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2773}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2773}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ID}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Giá trị x}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Nhãn}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{\textbar x − 5\textbar{}}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+5 & 4,9 & + & 0,1 \\
+6 & 5,2 & − & 0,2 \\
+7 & 5,3 & − & 0,3 \\
+4 & 4,6 & + & 0,4 \\
+3 & 4,5 & + & 0,5 \\
+\end{longtable}
+
+Nếu k = 3, lấy ba hàng đầu. Lớp + có 1 phiếu và lớp − có 2 phiếu, nên dự đoán −. Nếu k = 5, lớp + có 3 phiếu và lớp − có 2 phiếu, kết quả đổi thành +. Như vậy k ảnh hưởng trực tiếp tới ranh giới phân lớp.
+
+\Needspace{3\baselineskip}
+\textbf{Đoạn mã cốt lõi trong common.py}
+
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+def neighbors(X, y, q):
+    d = np.linalg.norm(np.asarray(X, float)-np.asarray(q,float), axis=1)
+    ids = np.argsort(np.round(d,12), kind='stable')
+    return [(int(i), float(d[i]), y[i]) for i in ids]
+
+def knn(X, y, q, k):
+    near = neighbors(X,y,q)[:k]
+    votes = Counter(row[2] for row in near)
+    return max(votes, key=votes.get)
+\end{Verbatim}
+
+np.linalg.norm tính khoảng cách Euclid cho từng hàng; argsort sắp tăng và giữ thứ tự cũ khi đồng hạng; Counter đếm nhãn. Chương trình hiện tại ưu tiên lớp gặp trước trong các lớp có cùng số phiếu (láng giềng gần hơn). Chi phí dự đoán gồm tính khoảng cách O(nd) và sắp xếp O(n log n).
+
+Khi đánh giá, không chọn k bằng cách xem nhãn của mẫu cần dự đoán. Nên dùng tập validation hoặc cross-validation trên dữ liệu train. KNN không có bước huấn luyện mô hình tham số, nhưng vẫn cần lưu dữ liệu đã xử lý và thống kê chuẩn hóa.
+
+\subsubsection{VI. KNN trong bài toán bệnh tim}\label{vi.-knn-trong-buxe0i-touxe1n-bux1ec7nh-tim-1}
+
+\paragraph{7. Ứng dụng thực tế}\label{ux1ee9ng-dux1ee5ng-thux1ef1c-tux1ebf-1}
+
+Dữ liệu Cleveland của UCI gồm 303 mẫu, 13 thuộc tính và nhãn gốc từ 0 đến 4. Để minh họa phân lớp nhị phân, đặt \(y = 0\) nếu nhãn gốc là 0 và \(y = 1\) nếu nhãn gốc từ 1 đến 4. Mục tiêu là kiểm tra thuật toán trên dữ liệu lịch sử, không phải chẩn đoán lâm sàng.
+
+Cleveland \(\rightarrow\) chia 80/20 phân tầng \(\rightarrow\) điền thiếu và mã hóa\\
+\(\rightarrow\) chuẩn hóa số \(\rightarrow\) KNN tự viết \(\rightarrow\) nhãn dự đoán, đánh giá
+
+\paragraph{7.1. Tự viết code}\label{tux1ef1-viux1ebft-code}
+
+Chương trình \texttt{\ HeartDisease\_KNN.py} dùng hàm KNN tự viết để tìm láng giềng; thư viện pandas đọc dữ liệu, scikit-learn chia tập, biến đổi và tính chỉ số. Phép chia cố định random\_state=42 tạo 242 mẫu train, 61 mẫu test. Các giá trị thiếu ở ca và thal được xử lý bằng thống kê từ train. Kết quả và mẫu chưa biết trình bày tại Phần III.
+
+\paragraph{7.2. Weka}\label{weka}
+
+Không chạy Weka trong phạm vi báo cáo này. Nếu cần thực hiện, có thể chuyển bộ dữ liệu sang CSV/ARFF, tạo nhãn nhị phân dạng nominal, sử dụng IBk, thiết lập percentage split 80\%, rồi đối chiếu confusion matrix. Các cách mã hóa, chia tập và chuẩn hóa phải đồng nhất nếu muốn so sánh số liệu. Không ghi kết quả Weka khi chưa chạy thực nghiệm.
+
+\subsection{VII. Thuật toán Naive Bayes}\label{vii.-thuux1eadt-touxe1n-naive-bayes}
+
+\paragraph{1--2. Ý tưởng, quy trình}\label{uxfd-tux1b0ux1edfng-quy-truxecnh}
+
+Naive Bayes áp dụng định lý Bayes và giả thiết độc lập có điều kiện giữa các đặc trưng khi biết lớp. Với mẫu \(x = \left( x_{1},\ldots,x_{d} \right)\):
+
+\[P(c \mid x) = \frac{P(x \mid c)P(c)}{P(x)},\quad s(c) = P(c)\prod_{j}^{}P\left( x_{j} \mid c \right).\]
+
+Chọn lớp có \(s(c)\) lớn nhất. Với thuộc tính rời rạc, \(P\left( x_{j} = v \mid c \right) = N_{c,j = v}/N_{c}\). Nếu cần tránh xác suất bằng 0, sử dụng Laplace \(\left( N_{c,j = v} + 1 \right)/\left( N_{c} + m_{j} \right)\) với \(m_{j}\) là số giá trị có thể của thuộc tính. Các bài Ex4, Ex5 dùng tần suất trực tiếp theo đề.
+
+\paragraph{3. Mã giả}\label{muxe3-giux1ea3-1}
+
+\begin{quote}
+\begin{verbatim}
+for each class c:
+    score[c] = count(c) / total
+    for each feature j:
+        score[c] *= count(x[j] in class c) / count(c)
+return class with largest score
+\end{verbatim}
+\end{quote}
+
+\paragraph{4--5. Ví dụ và code}\label{vuxed-dux1ee5-vuxe0-code}
+
+Ex4 dự đoán từ ba thuộc tính A, B, C; Ex5 dùng dữ liệu Play Tennis. Phần II trình bày số đếm, xác suất, phép nhân và đối chiếu. Code: \texttt{\ Ex04\_NaiveBayes\_binary.py}, \texttt{\ Ex05\_NaiveBayes\_Tennis.py}.
+
+\paragraph{6. Ưu và nhược điểm}\label{ux1b0u-vuxe0-nhux1b0ux1ee3c-ux111iux1ec3m-1}
+
+Huấn luyện nhanh, dễ diễn giải theo xác suất, phù hợp dữ liệu phân loại và văn bản. Nhược điểm là giả thiết độc lập thường không hoàn toàn đúng; xác suất bằng 0 hoặc mẫu ít có thể làm sai lệch kết quả. Với biến liên tục có thể dùng Gaussian Naive Bayes nếu giả định phân phối phù hợp.
+
+\Needspace{3\baselineskip}
+\textbf{VII.4--5. Naive Bayes -- ví dụ tính xác suất và mã nguồn}
+
+Với Ex5, chọn mẫu ngày 15 (Sunny, Cool, High, True). Phân biệt xác suất tiên nghiệm P(C), xác suất có điều kiện P(xⱼ\textbar C) và điểm chưa chuẩn hóa P(C)∏P(xⱼ\textbar C). Để so sánh hai lớp, không cần tính P(X) vì mẫu số chung.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4463}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2810}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2727}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Đại lượng}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Yes}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{No}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+P(C) & 9/14 & 5/14 \\
+P(Sunny\textbar C) & 2/9 & 3/5 \\
+P(Cool\textbar C) & 3/9 & 1/5 \\
+P(High\textbar C) & 3/9 & 4/5 \\
+P(True\textbar C) & 3/9 & 3/5 \\
+Điểm & 0,005291 & 0,020571 \\
+\end{longtable}
+
+Chuẩn hóa: tổng hai điểm = 0,0258624; xác suất của lớp No theo mô hình ≈ 0,7954. Đây là xác suất theo giả định độc lập và tần suất 14 mẫu, không phải độ chính xác của mô hình trên dữ liệu kiểm thử.
+
+\Needspace{3\baselineskip}
+\textbf{Đoạn mã minh họa từ hàm nb trong common.py}
+
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+for c in sorted(set(y)):
+    part = [r for r in rows if r[-1] == c]
+    score = len(part) / len(rows)
+    for j, v in enumerate(q):
+        count = sum(r[j] == v for r in part)
+        score *= count / len(part)
+    scores[c] = score
+# Chon lop co score lon nhat neu tong score > 0.
+\end{Verbatim}
+
+\Needspace{3\baselineskip}
+\textbf{Xử lý trường hợp chưa gặp giá trị}
+
+Ở Ex4, lớp − không có C=0 nên điểm bằng 0. Nếu dùng Laplace cho thuộc tính nhị phân, xác suất đó thành (0+1)/(5+2)=1/7. Cần áp dụng cùng quy tắc smoothing cho mọi giá trị của thuộc tính và mọi lớp. Hai bài thực hành sử dụng đếm tần suất trực tiếp theo yêu cầu đề, không đổi phương pháp giữa phép tính tay và code.
+
+\subsection{VIII. Cây quyết định ID3 và C4.5}\label{viii.-cuxe2y-quyux1ebft-ux111ux1ecbnh-id3-vuxe0-c4.5-1}
+
+\paragraph{1--2. Ý tưởng và quy trình}\label{uxfd-tux1b0ux1edfng-vuxe0-quy-truxecnh}
+
+Cây quyết định chia dữ liệu thành các nhóm con dựa trên thuộc tính. Nút trong là phép kiểm tra, nhánh là kết quả kiểm tra và lá là nhãn dự đoán. ID3 ưu tiên Information Gain; C4.5 dùng Gain Ratio, có khả năng xử lý thuộc tính liên tục, dữ liệu thiếu và cắt tỉa cây.
+
+\[H(S) = - \sum_{c}^{}p_{c}\log_{2}p_{c},\quad H(S \mid A) = \sum_{v}^{}\frac{\left| S_{v} \right|}{|S|}H\left( S_{v} \right).\]
+
+\[Gain(A) = H(S) - H(S \mid A),\quad SplitInfo(A) = - \sum_{v}^{}\frac{\left| S_{v} \right|}{|S|}\log_{2}\frac{\left| S_{v} \right|}{|S|}.\]
+
+\[GainRatio(A) = \frac{Gain(A)}{SplitInfo(A)}.\]
+
+Với C4.5, cần tránh chọn phép chia có Gain quá thấp chỉ vì mẫu số nhỏ; một cách là lọc các thuộc tính có Gain ít nhất bằng Gain trung bình, sau đó tối đa hóa Gain Ratio. Với thuộc tính liên tục, khảo sát các ngưỡng giữa những giá trị khác nhau đã sắp thứ tự.
+
+\paragraph{3. Mã giả}\label{muxe3-giux1ea3-2}
+
+\begin{quote}
+\begin{verbatim}
+Tree(S, features):
+    if pure(S) or features is empty: return majority(S)
+    compute split criteria for every candidate
+    choose best valid split
+    if no improvement: return majority(S)
+    for each nonempty partition Sv:
+        child[v] = Tree(Sv, remaining features)
+    return node(best, child)
+\end{verbatim}
+\end{quote}
+
+\paragraph{6. Ưu và nhược điểm}\label{ux1b0u-vuxe0-nhux1b0ux1ee3c-ux111iux1ec3m-2}
+
+Cây trực quan, hỗ trợ luật if--then, không đòi hỏi chuẩn hóa khoảng cách. Cây sâu dễ quá khớp; một thay đổi nhỏ của mẫu có thể thay đổi cấu trúc. ID3 thiên về thuộc tính nhiều giá trị, C4.5 giảm thiên lệch bằng Gain Ratio. Gini là tiêu chí khác thường dùng trong CART: \(G = 1 - \sum_{c}^{}p_{c}^{2}\), chọn phép chia có Gini trọng số nhỏ nhất.
+
+\subsubsection{VIII. Ví dụ xây dựng cây và đối chiếu ID3, C4.5}\label{viii.-vuxed-dux1ee5-xuxe2y-dux1ef1ng-cuxe2y-vuxe0-ux111ux1ed1i-chiux1ebfu-id3-c4.5}
+
+\paragraph{4. Dữ liệu minh họa Play Tennis (Ex5)}\label{dux1eef-liux1ec7u-minh-hux1ecda-play-tennis-ex5}
+
+14 mẫu, 9 Yes, 5 No. Entropy gốc là 0,9403. Với Outlook: Sunny (2 Yes,3 No), Overcast (4,0), Rainy (3,2). Entropy sau chia là \((5/14)H(2/5,3/5) + (4/14)0 + (5/14)H(3/5,2/5) = 0,6935\); Gain bằng 0,2467.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Thuộc tính}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Gain}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{SplitInfo}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Gain Ratio}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Outlook & .2467 & 1.5774 & .1564 \\
+Temp & .0292 & 1.5567 & .0188 \\
+Humidity & .1518 & 1.0000 & .1518 \\
+Windy & .0481 & .9852 & .0488 \\
+\end{longtable}
+
+ID3 chọn Outlook do Gain lớn nhất. C4.5 rút gọn lọc Gain trung bình khoảng 0,1190, giữ Outlook và Humidity, chọn Outlook theo Gain Ratio. Nhánh Sunny chia Humidity (High: No, Normal: Yes); nhánh Rainy chia Windy (True: No, False: Yes); Overcast thuần Yes.
+
+\includegraphics[width=4.9in,height=1.44421in]{assets/media/image6.png}
+
+\paragraph{5. Code}\label{code}
+
+\texttt{\ DecisionTree\_ID3\_C45.py} tạo cùng cây trên bộ Play Tennis. Đây là bản C4.5 minh họa cho thuộc tính rời rạc, chưa cài đặt đầy đủ xử lý thiếu và pruning của thuật toán gốc. Ex6, Ex7, Ex8 minh họa riêng Entropy, Gain, Gini và ngưỡng liên tục.
+
+\Needspace{3\baselineskip}
+\textbf{VIII.4--5. Diễn giải cây quyết định và kiểm chứng tiêu chí chọn nút}
+
+Dùng Play Tennis để minh họa ID3 và C4.5 rút gọn. Cây chọn Outlook ở gốc; khi chọn xong nút gốc, tính lại entropy và gain trên từng nhánh, không sử dụng nguyên entropy của tập 14 mẫu. ID3 tối đa hóa Gain, còn C4.5 minh họa xét Gain Ratio sau khi lọc Gain thấp.
+
+\Needspace{3\baselineskip}
+\textbf{Ví dụ nhánh Sunny}
+
+Sunny có 5 mẫu (2 Yes, 3 No). H(Sunny) = −(2/5)log₂(2/5) − (3/5)log₂(3/5) = 0,9710. Chia theo Humidity: High có 3 No; Normal có 2 Yes. Hai nhánh đều thuần, nên entropy có trọng số bằng 0; Gain(Humidity) = 0,9710. Đây là phép chia hoàn hảo trên tập con.
+
+\Needspace{3\baselineskip}
+\textbf{Các luật suy ra từ cây}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7479}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2521}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Điều kiện}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Kết quả}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Outlook = Overcast & Yes \\
+Outlook = Sunny; Humidity = High & No \\
+Outlook = Sunny; Humidity = Normal & Yes \\
+Outlook = Rainy; Windy = True & No \\
+Outlook = Rainy; Windy = False & Yes \\
+\end{longtable}
+
+Với truy vấn ngày 15, Outlook = Sunny và Humidity = High nên cây đi đến lá No. Kết quả trùng Naive Bayes trong ví dụ, nhưng hai thuật toán dùng tiêu chí khác nhau.
+
+\Needspace{3\baselineskip}
+\textbf{Cách kiểm tra ngưỡng và độ thuần}
+
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+def impurity(y, kind='entropy'):
+    if not len(y): return 0.0
+    p = [n/len(y) for n in Counter(y).values()]
+    return (-sum(v*math.log2(v) for v in p)
+            if kind=='entropy' else 1-sum(v*v for v in p))
+\end{Verbatim}
+
+Mẫu rời rạc chia theo các giá trị; biến liên tục xét ngưỡng giữa hai giá trị khác nhau. Tại nút thuần, entropy và Gini đều bằng 0. Khi không còn thuộc tính hữu ích, trả về lớp chiếm đa số. C4.5 trong mã nguồn chỉ minh họa cây trên dữ liệu rời rạc, không tuyên bố có đủ pruning và xử lý dữ liệu thiếu như bản gốc.
+
+\subsection{IX. Phân cụm}\label{ix.-phuxe2n-cux1ee5m-1}
+
+\paragraph{1--3. Khái niệm, mục đích và phân biệt}\label{khuxe1i-niux1ec7m-mux1ee5c-ux111uxedch-vuxe0-phuxe2n-biux1ec7t}
+
+Phân cụm tìm nhóm các đối tượng tương tự mà không cần nhãn đích. Mục tiêu là các đối tượng trong cụm tương đồng, các cụm khác nhau rõ. Phân lớp là học có giám sát với lớp đã biết; phân cụm là học không giám sát với nhóm được phát hiện từ dữ liệu. Ví dụ phân cụm khách hàng theo tần suất mua và chi tiêu, còn phân lớp dự đoán khách hàng có rời dịch vụ hay không.
+
+\subsection{X. Thuật toán K-means}\label{x.-thuux1eadt-touxe1n-k-means}
+
+\paragraph{1--2. Ý tưởng và quy trình}\label{uxfd-tux1b0ux1edfng-vuxe0-quy-truxecnh-1}
+
+K-means chia \(n\) mẫu thành \(k\) cụm, giảm tổng bình phương khoảng cách tới tâm cụm:
+
+\[J = \sum_{j = 1}^{k}{\sum_{x_{i} \in C_{j}}^{} \parallel}x_{i} - \mu_{j} \parallel_{2}^{2},\quad\quad\mu_{j} = \frac{1}{\left| C_{j} \right|}\sum_{x_{i} \in C_{j}}^{}x_{i}.\]
+
+Chọn \(k\) và tâm ban đầu, gán mỗi mẫu vào tâm gần nhất, tính lại trung bình từng cụm, lặp cho đến khi tâm hoặc nhãn không đổi. Nếu cụm rỗng cần quy tắc khởi tạo lại; ví dụ trong đề không gặp trường hợp này.
+
+\paragraph{3. Mã giả}\label{muxe3-giux1ea3-3}
+
+\begin{quote}
+\begin{verbatim}
+choose k initial centroids
+repeat:
+    assign every sample to nearest centroid
+    replace each centroid by mean of its members
+until assignments/centroids unchanged
+return clusters, centroids
+\end{verbatim}
+\end{quote}
+
+\paragraph{4--6. Ví dụ, code, ưu nhược điểm}\label{vuxed-dux1ee5-code-ux1b0u-nhux1b0ux1ee3c-ux111iux1ec3m}
+
+Xem bài K-means Phần II, code \texttt{\ Ex07\_KMeans.py}. K-means đơn giản, nhanh, trực quan với cụm dạng cầu. Kết quả phụ thuộc tâm ban đầu, phải chọn \(k\), nhạy với ngoại lệ và thang đo; không bảo đảm tối ưu toàn cục. Với dữ liệu thực tế có thể khởi tạo nhiều lần và chọn SSE nhỏ nhất.
+
+\Needspace{3\baselineskip}
+\textbf{Ví dụ tính một lần cập nhật tâm}
+
+Trong bài K-means ở Phần II, chọn tâm A1, A4 và A7 theo đề minh họa. Sau lần gán đầu, cụm 3 chứa A2=(2,5) và A7=(1,2), nên tâm mới là ((2+1)/2; (5+2)/2) = (1,5; 3,5). Lần tiếp theo phải tính khoảng cách đến các tâm mới, không giữ nguyên A7. Khi không còn mẫu đổi cụm, dừng. SSE giảm hoặc giữ nguyên qua mỗi bước gán và cập nhật, nhưng thuật toán có thể hội tụ ở nghiệm cục bộ.
+
+\subsection{XI. Luật kết hợp}\label{xi.-luux1eadt-kux1ebft-hux1ee3p-1}
+
+\paragraph{1--2. Khái niệm, ứng dụng}\label{khuxe1i-niux1ec7m-ux1ee9ng-dux1ee5ng}
+
+Với cơ sở giao dịch \(D\) và tập mục \(X\), support tuyệt đối là số giao dịch chứa \(X\): \(n(X)\). Support tương đối là \(s(X) = n(X)/|D|\). Luật \(X \rightarrow Y\) có \(X \cap Y = \varnothing\), support bằng \(s(X \cup Y)\) và confidence:
+
+\[conf(X \rightarrow Y) = \frac{n(X \cup Y)}{n(X)},\quad lift(X \rightarrow Y) = \frac{conf(X \rightarrow Y)}{s(Y)}.\]
+
+Luật kết hợp áp dụng trong phân tích giỏ hàng, gợi ý nội dung và phát hiện nhóm sự kiện đồng xuất hiện. Confidence cao chưa chứng minh quan hệ nhân quả, và có thể cao vì \(Y\) rất phổ biến.
+
+\paragraph{3. Apriori}\label{apriori}
+
+Tính chất Apriori: mọi tập con của tập phổ biến đều phổ biến. Nếu một tập không phổ biến, mọi tập cha của nó cũng không phổ biến. Thuật toán đếm \(F_{1}\), nối \(F_{k - 1}\) với chính nó để sinh \(C_{k}\), cắt ứng viên có tập con không phổ biến, đếm support và giữ \(F_{k}\). Lặp đến khi không còn ứng viên; sau đó sinh luật thỏa minconf.
+
+\paragraph{Ví dụ theo slide của giảng viên {[}4{]}}\label{vuxed-dux1ee5-theo-slide-cux1ee7a-giux1ea3ng-viuxean-4}
+
+Giao dịch: ABDE, BCE, ABDE, ABCE, ABCDE, BCD; minsup tuyệt đối = 3. \(F_{1}\) gồm A(4), B(6), C(4), D(4), E(5). Cặp AC chỉ xuất hiện 2 lần nên loại và không sinh các tập cha chứa AC. Các tập \(F_{2}\) là AB, AD, AE, BC, BD, BE, CE, DE. \(F_{3} =\) ABD, ABE, ADE, BCE, BDE; \(F_{4} =\) ABDE. Ví dụ luật AD \(\rightarrow\) BE: confidence \(3/3 = 1\), support \(3/6 = 0,5\).
+
+\paragraph{Ưu nhược điểm}\label{ux1b0u-nhux1b0ux1ee3c-ux111iux1ec3m}
+
+Cắt tỉa giảm không gian tìm kiếm, dễ kiểm tra từng vòng. Nhưng số ứng viên có thể tăng rất nhanh và phải quét dữ liệu nhiều lần. Code \texttt{\ Apriori\_FPGrowth.py} in số đếm từng vòng và các luật mạnh.
+
+\subsubsection{XI. FP-Growth}\label{xi.-fp-growth}
+
+\paragraph{4.1. Ý tưởng}\label{uxfd-tux1b0ux1edfng}
+
+FP-Growth nén các giao dịch vào FP-tree bằng cách sắp các mục phổ biến theo tần suất giảm dần. Hai lần quét ban đầu: đếm mục và xây cây. Các giao dịch có chung tiền tố dùng chung nhánh. Sau đó xét từng mục từ ít phổ biến đến nhiều, thu thập các đường dẫn tiền tố có trọng số, tạo cây điều kiện và đệ quy khai phá. Không sinh ứng viên theo từng kích thước như Apriori.
+
+\paragraph{4.2. Ví dụ với cùng dữ liệu}\label{vuxed-dux1ee5-vux1edbi-cuxf9ng-dux1eef-liux1ec7u}
+
+Thứ tự B(6), E(5), A(4), C(4), D(4); khi bằng support dùng thứ tự chữ cái. Các đường dẫn đã sắp là BEAD, BEC, BEAD, BEAC, BEACD, BCD. Cây có B(6) ở dưới gốc; B chia E(5) và C(1). E có A(4) và C(1); A có D(2) và C(2); dưới C(2) có D(1). Nhánh C(1) dưới B có D(1).
+
+\includegraphics[width=2.75in,height=2.30555in]{assets/media/image7.png}
+
+Mẫu điều kiện của D: BEA(2), BEAC(1), BC(1). Đếm B=4,E=3,A=3,C=2; bỏ C vì thấp hơn minsup 3. Các tập chứa D: D, BD, ED, AD, BED, BAD, EAD, BEAD. Khai phá các mục còn lại thu tổng cộng 19 tập phổ biến, trùng Apriori. Chương trình có đối chiếu bằng assert.
+
+\paragraph{4.3. Ưu và nhược điểm}\label{ux1b0u-vuxe0-nhux1b0ux1ee3c-ux111iux1ec3m-3}
+
+FP-Growth hạn chế sinh ứng viên và nén tốt khi nhiều giao dịch chung tiền tố. Tuy vậy, cài đặt và truy vết phức tạp hơn, cây điều kiện có thể lớn với dữ liệu thưa, cần bộ nhớ và đệ quy.
+
+\Needspace{3\baselineskip}
+\textbf{XI.3--4. Đối chiếu Apriori và FP-Growth qua tập phổ biến}
+
+Theo slide của giảng viên {[}4{]}, sử dụng sáu giao dịch T1=ABDE, T2=BCE, T3=ABDE, T4=ABCE, T5=ABCDE, T6=BCD và minsup = 3 (độ hỗ trợ tuyệt đối). Hai thuật toán phải tìm cùng một tập kết quả nếu sử dụng cùng dữ liệu và ngưỡng.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.1074}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.8926}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Mức}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tập mục phổ biến (số giao dịch chứa)}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+F₁ & A(4), B(6), C(4), D(4), E(5) \\
+F₂ & AB(4), AD(3), AE(4), BC(4), BD(4), BE(5), CE(3), DE(3) \\
+F₃ & ABD(3), ABE(4), ADE(3), BCE(3), BDE(3) \\
+F₄ & ABDE(3) \\
+\end{longtable}
+
+\Needspace{3\baselineskip}
+\textbf{Minh họa cắt tỉa và sinh luật}
+
+AC có support tuyệt đối 2, thấp hơn 3. Mọi tập lớn hơn chứa AC như ABC hay ACD đều bị cắt. Với ABDE, luật AD → BE có support tương đối 3/6 = 50\% và confidence 3/3 = 100\%. Luật AB → DE có confidence 3/4 = 75\%, không đạt minconf = 80\%.
+
+\Needspace{3\baselineskip}
+\textbf{Minh họa cây điều kiện trong FP-Growth}
+
+Xét mục D: đường dẫn tiền tố có trọng số BEA:2, BEAC:1, BC:1. Từ đó B xuất hiện 4 lần, E và A mỗi mục 3 lần, C 2 lần. Bỏ C, cây điều kiện còn ba mục B, E, A. Ghép D với các tập phổ biến từ cây này thu được 8 tập chứa D.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1901}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4050}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4050}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tiêu chí}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Apriori}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{FP-Growth}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Cách làm & Sinh ứng viên theo mức, đếm support & Nén giao dịch bằng FP-tree, khai phá cây điều kiện \\
+Đọc dữ liệu & Quét nhiều vòng & Hai lần quét ban đầu để tạo cây \\
+Dễ trình bày & Dễ lập bảng Cₖ và Fₖ & Cần theo dõi đường dẫn, số đếm \\
+Kết quả & 19 tập phổ biến & 19 tập phổ biến \\
+\end{longtable}
+
+Đối chiếu: chạy python Apriori\_FPGrowth.py. Kết quả được kiểm tra bằng so sánh tập phổ biến và số lần xuất hiện, thay vì chỉ so sánh số lượng. Khi số mục lớn, kết quả có thể rất nhiều kể cả khi không sinh ứng viên như Apriori.
+
+\subsection{XII. Đánh giá mô hình}\label{xii.-ux111uxe1nh-giuxe1-muxf4-huxecnh-1}
+
+\paragraph{1. Các phương thức đánh giá}\label{cuxe1c-phux1b0ux1a1ng-thux1ee9c-ux111uxe1nh-giuxe1}
+
+Hold-out chia train/test; k-fold cross-validation chia dữ liệu thành k phần, lần lượt giữ một phần kiểm chứng; phân tầng duy trì tỷ lệ lớp tương đối. Chọn siêu tham số bằng validation/CV trên train, sau đó mới dùng test để ước lượng hiệu năng cuối. Phân cụm có thể dùng SSE, Silhouette, hoặc ARI nếu có nhãn tham chiếu. SSE nhỏ không đủ để chọn \(k\) vì tăng \(k\) thường giảm SSE.
+
+\paragraph{2. Confusion Matrix}\label{confusion-matrix}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Dự đoán 0}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Dự đoán 1}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Thật 0 & TN & FP \\
+Thật 1 & FN & TP \\
+\end{longtable}
+
+TP là dự đoán dương đúng, TN là âm đúng, FP là báo dương sai và FN là bỏ sót lớp dương. Với nhiều lớp, ô \((i,j)\) đếm mẫu lớp thật \(i\) được dự đoán thành lớp \(j\).
+
+\paragraph{3. Độ đo}\label{ux111ux1ed9-ux111o}
+
+\[Accuracy = \frac{TP + TN}{TP + TN + FP + FN},\quad Precision = \frac{TP}{TP + FP},\]
+
+\[Recall = \frac{TP}{TP + FN},\quad F_{1} = \frac{2Precision\, Recall}{Precision + Recall}.\]
+
+Ví dụ ma trận \(\left\lbrack \lbrack 29,4\rbrack,\lbrack 2,26\rbrack \right\rbrack\) cho Accuracy \(55/61 = 90,16\%\), Precision \(26/30 = 86,67\%\), Recall \(26/28 = 92,86\%\), F1 \(52/58 = 89,66\%\). Khi mẫu số bằng 0 phải nêu quy ước. Accuracy có thể đánh lừa nếu lớp mất cân bằng; cần nhìn cả sai số từng lớp.
+
+\Needspace{3\baselineskip}
+\textbf{Ví dụ lựa chọn độ đo phù hợp}
+
+Với 100 mẫu, nếu 95 mẫu thuộc lớp 0, dự đoán mọi mẫu là 0 sẽ đạt Accuracy 95\% nhưng Recall lớp 1 bằng 0. Do đó cần đọc confusion matrix và các chỉ số theo từng lớp. Trong phân cụm, SSE đo mức độ tập trung quanh tâm, còn Silhouette so sánh khoảng cách trong cụm và tới cụm gần nhất; không tính accuracy theo nhãn cụm trực tiếp nếu chưa xác định sự tương ứng giữa nhãn và cụm.
+
+\section{PHẦN II. THỰC HÀNH}\label{phux1ea7n-ii.-thux1ef1c-huxe0nh-1}
+
+\subsection{Ex1. KNN một chiều}\label{ex1.-knn-mux1ed9t-chiux1ec1u}
+
+\textbf{Đề bài.} Với 10 mẫu có một thuộc tính số, phân lớp \(z = 5\) cho \(k = 1,3,5,9\), bỏ phiếu đa số. Khoảng cách một chiều \(d = |x - z|\).
+
+\paragraph{Bước 1. Tính và sắp xếp khoảng cách}\label{bux1b0ux1edbc-1.-tuxednh-vuxe0-sux1eafp-xux1ebfp-khoux1ea3ng-cuxe1ch}
+
+Ví dụ \(x = 4,9\) có \(d = |4,9 - 5| = 0,1\); \(x = 5,2\) có \(d = 0,2\). Bảng dưới sắp theo khoảng cách tăng dần, đồng hạng lấy thứ tự mẫu trong đề.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Hạng}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ID}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\[x\]
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\[d\]
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Nhãn}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 5 & 4.9 & 0.1 & + \\
+2 & 6 & 5.2 & 0.2 & - \\
+3 & 7 & 5.3 & 0.3 & - \\
+4 & 4 & 4.6 & 0.4 & + \\
+5 & 3 & 4.5 & 0.5 & + \\
+6 & 8 & 5.5 & 0.5 & + \\
+7 & 2 & 3.0 & 2.0 & - \\
+8 & 9 & 7.0 & 2.0 & - \\
+9 & 1 & 0.5 & 4.5 & - \\
+10 & 10 & 9.5 & 4.5 & - \\
+\end{longtable}
+
+\paragraph{Bước 2. Bỏ phiếu và kết luận}\label{bux1b0ux1edbc-2.-bux1ecf-phiux1ebfu-vuxe0-kux1ebft-luux1eadn}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\[k\]
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Phiếu} \(+\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Phiếu} \(-\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Dự đoán}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 1 & 0 & + \\
+3 & 1 & 2 & - \\
+5 & 3 & 2 & + \\
+9 & 4 & 5 & - \\
+\end{longtable}
+
+\textbf{Đối chiếu.} \hspace{0pt}\nolinkurl{Ex01_KNN_1D.py} cho chuỗi kết quả \(+ , - , + , -\). Khi tăng \(k\), dự đoán thay đổi do tỷ lệ nhãn trong tập láng giềng thay đổi. Đây là lý do không thể coi \(k\) càng lớn thì càng tốt.
+
+\subsection{Ex2a. KNN hai chiều}\label{ex2a.-knn-hai-chiux1ec1u}
+
+\textbf{Đề bài.} Phân lớp \(q = (7,5)\) với 20 mẫu của đề. Dùng \(d = \sqrt{\left( x_{1} - 7 \right)^{2} + \left( x_{2} - 5 \right)^{2}}\). Ví dụ mẫu ID 1 \((4,3)\) có \(d = \sqrt{9 + 4} = 3,6056\); ID 3 \((7,4)\) có \(d = 1\). Bảng sắp xếp theo khoảng cách.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0834}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0833}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0834}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0833}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Hạng}
+\end{minipage} & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ID}
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+\[x_{1}\]
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\[x_{2}\]
+\end{minipage} & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+\[d\]
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Nhãn}
+\end{minipage} \\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2500} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+\[k\]
+\end{minipage}} & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2500} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Phiếu} \(+\)
+\end{minipage}} & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2500} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Phiếu} \(-\)
+\end{minipage}} & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2500} + 2\tabcolsep}@{}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Dự đoán}
+\end{minipage}} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+3} & 7 & 4 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+1.0000} & + \\
+2 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+5} & 6 & 5 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+1.0000} & + \\
+3 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+13} & 7 & 6 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+1.0000} & - \\
+4 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+17} & 8 & 5 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+1.0000} & - \\
+5 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+19} & 7 & 4 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+1.0000} & - \\
+6 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+18} & 6 & 6 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+1.4142} & - \\
+7 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+6} & 5 & 6 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+2.2361} & + \\
+8 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+16} & 5 & 4 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+2.2361} & - \\
+9 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+15} & 9 & 7 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+2.8284} & - \\
+10 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+12} & 7 & 8 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+3.0000} & - \\
+11 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+8} & 6 & 2 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+3.1623} & + \\
+12 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+9} & 4 & 6 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+3.1623} & - \\
+13 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+10} & 4 & 4 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+3.1623} & - \\
+14 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+20} & 8 & 8 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+3.1623} & - \\
+15 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+1} & 4 & 3 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+3.6056} & + \\
+16 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+11} & 5 & 8 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+3.6056} & - \\
+17 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+2} & 3 & 7 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+4.4721} & + \\
+18 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+7} & 3 & 7 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+4.4721} & + \\
+19 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+4} & 4 & 1 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+5.0000} & + \\
+20 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+14} & 4 & 10 & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1666} + 2\tabcolsep}}{%
+5.8310} & - \\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2500} + 2\tabcolsep}}{%
+1} & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2500} + 2\tabcolsep}}{%
+1} & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2500} + 2\tabcolsep}}{%
+0} & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2500} + 2\tabcolsep}@{}}{%
++} \\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2500} + 2\tabcolsep}}{%
+3} & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2500} + 2\tabcolsep}}{%
+2} & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2500} + 2\tabcolsep}}{%
+1} & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2500} + 2\tabcolsep}@{}}{%
++} \\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2500} + 2\tabcolsep}}{%
+5} & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2500} + 2\tabcolsep}}{%
+2} & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2500} + 2\tabcolsep}}{%
+3} & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2500} + 2\tabcolsep}@{}}{%
+-} \\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2500} + 2\tabcolsep}}{%
+9} & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2500} + 2\tabcolsep}}{%
+3} & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2500} + 2\tabcolsep}}{%
+6} & \multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2500} + 2\tabcolsep}@{}}{%
+-} \\
+\end{longtable}
+
+Có năm mẫu cùng khoảng cách 1; khi \(k = 1,3\), kết quả phụ thuộc cách giải quyết đồng hạng. Code \hspace{0pt}\nolinkurl{Ex02a_KNN_2D.py} ưu tiên ID tăng dần, do đó trả \(+ , + , - , -\).
+
+\subsection{Ex2b. KNN chia tập 80/20}\label{ex2b.-knn-chia-tux1eadp-8020}
+
+\textbf{Bước 1.} Chia phân tầng với random\_state=42, sắp ID để đồng hạng được xử lý theo thứ tự đề. Train gồm 16 mẫu: 1,2,3,5,6,8,9,10,11,12,13,14,16,17,19,20. Test gồm 4,7,15,18. Nhãn thật theo thứ tự là \(+ , + , - , -\). \textbf{Bước 2.} Tính khoảng cách từ từng test đến 16 mẫu train. Ví dụ ID 4 \((4,1)\) đến ID 1 \((4,3)\) là 2. Bảng dưới ghi các ID gần nhất cùng nhãn, lấy tối đa 9 láng giềng để có thể kiểm tra từng \(k\). ID 4: 1(+; 2.00), 8(+; 2.24), 10(-; 3.00), 16(-; 3.16), 3(+; 4.24), 19(-; 4.24), 5(+; 4.47), 9(-; 5.00), 6(+; 5.10)
+
+ID 7: 2(+; 0.00), 9(-; 1.41), 6(+; 2.24), 11(-; 2.24), 10(-; 3.16), 14(-; 3.16), 5(+; 3.61), 16(-; 3.61), 1(+; 4.12)
+
+ID 15: 20(-; 1.41), 12(-; 2.24), 13(-; 2.24), 17(-; 2.24), 3(+; 3.61), 5(+; 3.61), 19(-; 3.61), 6(+; 4.12), 11(-; 4.12)
+
+ID 18: 5(+; 1.00), 6(+; 1.00), 13(-; 1.00), 9(-; 2.00), 3(+; 2.24), 11(-; 2.24), 12(-; 2.24), 16(-; 2.24), 17(-; 2.24)
+
+\textbf{Bước 3.} Bỏ phiếu và đối chiếu nhãn thật. Hàng và cột ma trận theo thứ tự \(+ , -\).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2800}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2200}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\[k\]
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Nhãn dự đoán}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Confusion matrix}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Accuracy}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & +, +, -, + & {[}{[}2, 0{]}, {[}1, 1{]}{]} & 75.00\% \\
+3 & +, +, -, + & {[}{[}2, 0{]}, {[}1, 1{]}{]} & 75.00\% \\
+5 & +, -, -, + & {[}{[}1, 1{]}, {[}1, 1{]}{]} & 50.00\% \\
+7 & +, -, -, - & {[}{[}1, 1{]}, {[}0, 2{]}{]} & 75.00\% \\
+9 & +, -, -, - & {[}{[}1, 1{]}, {[}0, 2{]}{]} & 75.00\% \\
+\end{longtable}
+
+Với \(k = 1\), dự đoán đúng 3/4 mẫu, Accuracy 75\%; mẫu ID18 bị dự đoán dương sai. \(k = 5\) đúng 2/4 mẫu. Một mẫu thay đổi làm accuracy thay đổi 25 điểm phần trăm, nên tập test này quá nhỏ để kết luận \(k\) tối ưu. Code: \hspace{0pt}\nolinkurl{Ex02b_KNN_80_20.py}.
+
+\subsection{Ex3. KNN trên Iris: so sánh hai và bốn thuộc tính}\label{ex3.-knn-truxean-iris-so-suxe1nh-hai-vuxe0-bux1ed1n-thuux1ed9c-tuxednh}
+
+Dữ liệu Iris có 150 mẫu và bốn đặc trưng: SL, SW, PL, PW, lần lượt là chiều dài/rộng đài hoa và chiều dài/rộng cánh hoa (cm). Ba lớp là setosa, versicolor, virginica, mỗi lớp 50 mẫu. Dữ liệu đi kèm là bản hiệu chỉnh scikit-learn có nguồn gốc UCI {[}5{]}.
+
+\begin{center}
+\includegraphics[width=5.8in,height=3.38333in]{assets/media/image8.png}\par\small
+\emph{Sáu cặp thuộc tính, phân biệt theo loài.}
+\end{center}
+
+Qua biểu đồ, PL và PW tách setosa rõ khỏi hai lớp còn lại, vùng chồng lấn versicolor và virginica ít hơn nhiều so với cặp SL--SW. Fisher Score trên toàn Iris lần lượt là PL 16,0566; PW 13,0613; SL 1,6226; SW 0,6688. Vì vậy chọn PL, PW làm hai thuộc tính khảo sát. Đây là lựa chọn minh họa trên dữ liệu đã quan sát; để đánh giá lựa chọn đặc trưng hoàn toàn độc lập, phải lựa chọn trong train/CV.
+
+\subsubsection{Ex3. KNN trên Iris: thực nghiệm}\label{ex3.-knn-truxean-iris-thux1ef1c-nghiux1ec7m}
+
+Chia phân tầng 120 train, 30 test, seed 42; mỗi lớp test có 10 mẫu. Với mỗi tập thuộc tính, Z-score fit trên train: \(z = \left( x - \mu_{train} \right)/\sigma_{train}\). Dùng cùng các ID train/test để đối chiếu. KNN tự tính khoảng cách Euclid và bỏ phiếu.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\[k\]
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{2 feature (PL, PW)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{4 feature}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 93,33\% & 96,67\% \\
+3 & 96,67\% & 93,33\% \\
+5 & 96,67\% & 93,33\% \\
+7 & 93,33\% & 96,67\% \\
+9 & 93,33\% & 96,67\% \\
+\end{longtable}
+
+Với \(k = 5\), confusion matrix (thứ tự setosa, versicolor, virginica) là:
+
+\[M_{2} = \begin{bmatrix}
+10 & 0 & 0 \\
+0 & 9 & 1 \\
+0 & 0 & 10
+\end{bmatrix},\quad\quad M_{4} = \begin{bmatrix}
+10 & 0 & 0 \\
+0 & 10 & 0 \\
+0 & 2 & 8
+\end{bmatrix}.\]
+
+Tính tay accuracy hai đặc trưng \((10 + 9 + 10)/30 = 29/30 = 96,67\%\), bốn đặc trưng \((10 + 10 + 8)/30 = 28/30 = 93,33\%\). Setosa không bị nhầm ở cả hai trường hợp. Hai cánh hoa giúp giảm số chiều mà vẫn giữ kết quả tốt trong lần chia này. Nhưng \(k = 1,7,9\) cho bộ bốn đặc trưng tốt hơn; không nên kết luận hai thuộc tính luôn tốt hơn. Chọn \(k\) dựa trên tập kiểm thử chỉ có ý nghĩa mô tả, chưa phải tối ưu hóa độc lập.
+
+\textbf{Code:} \hspace{0pt}\nolinkurl{Ex03_KNN_Iris.py} sinh biểu đồ và các ma trận, log trong ket\_qua.
+
+\subsection{Ex4. Naive Bayes với thuộc tính nhị phân}\label{ex4.-naive-bayes-vux1edbi-thuux1ed9c-tuxednh-nhux1ecb-phuxe2n}
+
+\Needspace{3\baselineskip}
+\textbf{Đề bài và bảng dữ liệu}
+
+Cho 10 bản ghi gồm ba thuộc tính nhị phân A, B, C và nhãn + hoặc −. Tính xác suất có điều kiện của các thuộc tính theo từng lớp; dự đoán mẫu (A=0, B=1, C=0) bằng Naive Bayes. Dữ liệu lấy từ Ex4 của đề {[}1{]}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1282}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1966}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1966}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1966}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2821}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ID}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{A}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{B}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{C}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Class}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 0 & 0 & 0 & + \\
+2 & 0 & 0 & 1 & − \\
+3 & 0 & 1 & 1 & − \\
+4 & 0 & 1 & 1 & − \\
+5 & 0 & 0 & 1 & + \\
+6 & 1 & 0 & 1 & + \\
+7 & 1 & 0 & 1 & − \\
+8 & 1 & 0 & 1 & − \\
+9 & 1 & 1 & 1 & + \\
+10 & 1 & 0 & 1 & + \\
+\end{longtable}
+
+\Needspace{3\baselineskip}
+\textbf{Yêu cầu a}
+
+Đếm các giá trị A=1, B=1, C=1 trong mỗi lớp. Các xác suất còn lại lấy phần bù do thuộc tính chỉ nhận 0 hoặc 1.
+
+\Needspace{3\baselineskip}
+\textbf{Yêu cầu b}
+
+Dùng đúng giá trị của mẫu truy vấn: A=0, B=1 và C=0; nhân các xác suất có điều kiện với tiên nghiệm của từng lớp. Nếu chỉ một lớp có điểm dương, chọn lớp đó theo phương pháp tần suất trực tiếp.
+
+\Needspace{3\baselineskip}
+\textbf{Ex4. Lời giải và đối chiếu kết quả}
+
+\textbf{Đề bài.} Dữ liệu 10 mẫu, dự đoán \(x = (A = 0,B = 1,C = 0)\). Hai lớp có 5 mẫu mỗi lớp. Theo tần suất trực tiếp, \(P( + ) = P( - ) = 5/10\).
+
+\paragraph{a) Tính xác suất có điều kiện}\label{a-tuxednh-xuxe1c-suux1ea5t-cuxf3-ux111iux1ec1u-kiux1ec7n}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Xác suất}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{lớp} \(+\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{lớp} \(-\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(P(A = 1 \mid c)\) & 3/5 & 2/5 \\
+\(P(A = 0 \mid c)\) & 2/5 & 3/5 \\
+\(P(B = 1 \mid c)\) & 1/5 & 2/5 \\
+\(P(B = 0 \mid c)\) & 4/5 & 3/5 \\
+\(P(C = 1 \mid c)\) & 4/5 & 5/5 \\
+\(P(C = 0 \mid c)\) & 1/5 & 0/5 \\
+\end{longtable}
+
+\paragraph{b) Dự đoán nhãn}\label{b-dux1ef1-ux111ouxe1n-nhuxe3n}
+
+\[s( + ) = \frac{5}{10} \cdot \frac{2}{5} \cdot \frac{1}{5} \cdot \frac{1}{5} = 0,008,\]
+
+\[s( - ) = \frac{5}{10} \cdot \frac{3}{5} \cdot \frac{2}{5} \cdot \frac{0}{5} = 0.\]
+
+Chuẩn hóa hai điểm: \(P( + \mid x) = 0,008/(0,008 + 0) = 1\), \(P( - \mid x) = 0\). Dự đoán \(+\) theo ước lượng tần suất. Không có nghĩa là nhãn đúng chắc chắn trong thực tế: lớp \(-\) chưa từng có \(C = 0\) trong tập nhỏ. Laplace smoothing là cách xử lý nếu muốn tránh điểm bằng 0, nhưng đề dùng tần suất trực tiếp. Code \texttt{\ Ex04\_NaiveBayes\_binary.py} khớp kết quả.
+
+\subsection{Ex5. Naive Bayes: dự đoán Play Tennis}\label{ex5.-naive-bayes-dux1ef1-ux111ouxe1n-play-tennis}
+
+\Needspace{3\baselineskip}
+\textbf{Đề bài và bảng dữ liệu}
+
+Cho 14 ngày có các thuộc tính Outlook, Temp, Humidity, Windy và nhãn Play. Ngày 15 có Sunny, Cool, High, True. Hãy dự đoán Play theo Naive Bayes. Dữ liệu Ex5 của đề {[}1{]}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0750}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2417}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1750}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2083}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ID}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Outlook}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Temp}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Humidity}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Windy}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Play}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & Sunny & Hot & High & False & No \\
+2 & Sunny & Hot & High & True & No \\
+3 & Overcast & Hot & High & False & Yes \\
+4 & Rainy & Mild & High & False & Yes \\
+5 & Rainy & Cool & Normal & False & Yes \\
+6 & Rainy & Cool & Normal & True & No \\
+7 & Overcast & Cool & Normal & True & Yes \\
+8 & Sunny & Mild & High & False & No \\
+9 & Sunny & Cool & Normal & False & Yes \\
+10 & Rainy & Mild & Normal & False & Yes \\
+11 & Sunny & Mild & Normal & True & Yes \\
+12 & Overcast & Mild & High & True & Yes \\
+13 & Overcast & Hot & Normal & False & Yes \\
+14 & Rainy & Mild & High & True & No \\
+15 & Sunny & Cool & High & True & ? \\
+\end{longtable}
+
+\Needspace{3\baselineskip}
+\textbf{Cách đọc bảng}
+
+Chỉ các dòng 1--14 được dùng để đếm. Dòng 15 là dữ liệu chưa có nhãn, không được thêm vào tập huấn luyện.
+
+\Needspace{3\baselineskip}
+\textbf{Các bước cần thực hiện}
+
+Tính tiên nghiệm Yes/No, lập bảng đếm theo từng giá trị thuộc tính, thay số cho truy vấn, chuẩn hóa nếu cần và kết luận.
+
+\Needspace{3\baselineskip}
+\textbf{Ex5. Lời giải và đối chiếu kết quả}
+
+Dữ liệu 14 ngày đã gán nhãn, ngày 15 có Outlook=Sunny, Temp=Cool, Humidity=High, Windy=True. Có 9 Yes và 5 No.
+
+\paragraph{Bước 1. Đếm tần suất theo nhãn}\label{bux1b0ux1edbc-1.-ux111ux1ebfm-tux1ea7n-suux1ea5t-theo-nhuxe3n}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2700}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1900}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1900}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Thuộc tính}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Giá trị}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Yes}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{No}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Outlook & Sunny & 2 & 3 \\
+& Overcast & 4 & 0 \\
+& Rainy & 3 & 2 \\
+Temp & Hot & 2 & 2 \\
+& Mild & 4 & 2 \\
+& Cool & 3 & 1 \\
+Humidity & High & 3 & 4 \\
+& Normal & 6 & 1 \\
+Windy & False & 6 & 2 \\
+& True & 3 & 3 \\
+\end{longtable}
+
+\paragraph{Bước 2. Thay số}\label{bux1b0ux1edbc-2.-thay-sux1ed1}
+
+\[s(Yes) = \frac{9}{14} \cdot \frac{2}{9} \cdot \frac{3}{9} \cdot \frac{3}{9} \cdot \frac{3}{9} = 0,005291.\]
+
+\[s(No) = \frac{5}{14} \cdot \frac{3}{5} \cdot \frac{1}{5} \cdot \frac{4}{5} \cdot \frac{3}{5} = 0,020571.\]
+
+\paragraph{Bước 3. So sánh}\label{bux1b0ux1edbc-3.-so-suxe1nh}
+
+\(P(No \mid x) = 0,020571/(0,020571 + 0,005291) \approx 0,7954\); \(P(Yes \mid x) \approx 0,2046\). Dự đoán \textbf{No}. Code \texttt{\ Ex05\_NaiveBayes\_Tennis.py} in đủ bảng tần suất và kết quả khớp tính tay.
+
+\subsection{Ex6. Cây quyết định: Entropy và Gain}\label{ex6.-cuxe2y-quyux1ebft-ux111ux1ecbnh-entropy-vuxe0-gain}
+
+\Needspace{3\baselineskip}
+\textbf{Đề bài và bảng dữ liệu}
+
+Cho 9 mẫu với a₁ và a₂ dạng logic, a₃ dạng số, nhãn + hoặc −. Tính entropy toàn tập, Information Gain của a₁ và a₂; xác định phép chia tốt hơn giữa a₁ và a₂ theo Gini (câu f trong đề xuất hiện ở trang sau).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ID}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{a₁}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{a₂}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{a₃}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Target}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & T & T & 1 & + \\
+2 & T & T & 6 & + \\
+3 & T & F & 5 & - \\
+4 & F & F & 4 & + \\
+5 & F & T & 7 & - \\
+6 & F & T & 3 & - \\
+7 & F & F & 8 & - \\
+8 & T & F & 7 & + \\
+9 & F & T & 5 & - \\
+\end{longtable}
+
+\Needspace{3\baselineskip}
+\textbf{Cách giải}
+
+Trước hết chia nhãn thành 4 mẫu + và 5 mẫu −. Với mỗi thuộc tính, tách thành hai tập con T và F. Tính entropy của từng tập rồi nhân trọng số bằng số mẫu nhóm/tổng mẫu. Information Gain là entropy trước chia trừ entropy có trọng số.
+
+\Needspace{3\baselineskip}
+\textbf{Lưu ý}
+
+Không chọn thuộc tính theo số lượng giá trị khác nhau. Gini trọng số nhỏ hơn tương ứng các nhóm sau chia thuần hơn; gain lớn hơn tương ứng mức giảm entropy lớn hơn.
+
+\Needspace{3\baselineskip}
+\textbf{Ex6. Lời giải và đối chiếu kết quả}
+
+Tập 9 mẫu, 4 dương và 5 âm. Quy ước \(0\log_{2}0 = 0\).
+
+\[H(S) = - \frac{4}{9}\log_{2}\frac{4}{9} - \frac{5}{9}\log_{2}\frac{5}{9} = 0,991076.\]
+
+\paragraph{b) Information Gain}\label{b-information-gain}
+
+\(a_{1} = T\): 3 dương, 1 âm; \(a_{1} = F\): 1 dương, 4 âm.
+
+\[H\left( S \mid a_{1} \right) = \frac{4}{9}H(3/4,1/4) + \frac{5}{9}H(1/5,4/5) = 0,761639.\]
+
+\(Gain\left( a_{1} \right) = 0,991076 - 0,761639 = 0,229437\). \(a_{2} = T\): 2 dương,3 âm; \(a_{2} = F\): 2 dương,2 âm.
+
+\[H\left( S \mid a_{2} \right) = \frac{5}{9}H(2/5,3/5) + \frac{4}{9}H(2/4,2/4) = 0,983861.\]
+
+\(Gain\left( a_{2} \right) = 0,007215\). Do đó ID3 chọn \(a_{1}\).
+
+\paragraph{f) Gini index}\label{f-gini-index}
+
+Đề nhảy từ câu b đến f, nên giải cả phần f xuất hiện ở trang kế. Gini của toàn tập: \(1 - (4/9)^{2} - (5/9)^{2} = 0,493827\).
+
+\[Gini\left( a_{1} \right) = \frac{4}{9}\left\lbrack 1 - (3/4)^{2} - (1/4)^{2} \right\rbrack + \frac{5}{9}\left\lbrack 1 - (1/5)^{2} - (4/5)^{2} \right\rbrack = 0,344444.\]
+
+\[Gini\left( a_{2} \right) = \frac{5}{9}\left\lbrack 1 - (2/5)^{2} - (3/5)^{2} \right\rbrack + \frac{4}{9}\left\lbrack 1 - 2(1/2)^{2} \right\rbrack = 0,488889.\]
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Feature}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Gain}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Gini}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Gain Ratio}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(a_{1}\) & .229437 & .344444 & .231503 \\
+\(a_{2}\) & .007215 & .488889 & .007280 \\
+\end{longtable}
+
+Gini thấp hơn và Gain cao hơn đều chọn \(a_{1}\). Code \texttt{\ Ex06\_DecisionTree\_Entropy.py} kiểm chứng.
+
+\subsection{Ex7. Cây quyết định: Gini trên khách hàng}\label{ex7.-cuxe2y-quyux1ebft-ux111ux1ecbnh-gini-truxean-khuxe1ch-huxe0ng}
+
+\Needspace{3\baselineskip}
+\textbf{Đề bài và bảng dữ liệu}
+
+Cho 20 mẫu khách hàng, nhãn C0 hoặc C1. Tính Gini toàn tập và Gini khi chia theo Customer ID, Gender, Car Type, Shirt Size; chọn thuộc tính tốt nhất trong ba thuộc tính sau ID.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1417}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1917}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ID}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Gender}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Car Type}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Shirt Size}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Class}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & M & Family & Small & C0 \\
+2 & M & Sports & Medium & C0 \\
+3 & M & Sports & Medium & C0 \\
+4 & M & Sports & Large & C0 \\
+5 & M & Sports & Extra Large & C0 \\
+6 & M & Sports & Extra Large & C0 \\
+7 & F & Sports & Small & C0 \\
+8 & F & Sports & Small & C0 \\
+9 & F & Sports & Medium & C0 \\
+10 & F & Luxury & Large & C0 \\
+11 & M & Family & Large & C1 \\
+12 & M & Family & Extra Large & C1 \\
+13 & M & Family & Medium & C1 \\
+14 & M & Luxury & Extra Large & C1 \\
+15 & F & Luxury & Small & C1 \\
+16 & F & Luxury & Small & C1 \\
+17 & F & Luxury & Medium & C1 \\
+18 & F & Luxury & Medium & C1 \\
+19 & F & Luxury & Medium & C1 \\
+20 & F & Luxury & Large & C1 \\
+\end{longtable}
+
+\Needspace{3\baselineskip}
+\textbf{Quy ước}
+
+Dùng phép chia nhiều nhánh: một nhánh cho mỗi giá trị khác nhau của thuộc tính. ID được tính theo yêu cầu nhưng không dùng làm thuộc tính dự đoán.
+
+\Needspace{3\baselineskip}
+\textbf{Ex7. Lời giải và đối chiếu kết quả}
+
+20 khách hàng, C0=10, C1=10. \(G(S) = 1 - 2(10/20)^{2} = 0,5\).
+
+\paragraph{b) Customer ID}\label{b-customer-id}
+
+Mỗi ID chỉ có một mẫu, nên mỗi nhóm thuần và Gini bằng 0; nhưng ID chỉ nhận diện bản ghi, không có giá trị dự đoán khách mới theo cách này.
+
+\paragraph{c--e) Tính Gini theo phép chia nhiều nhánh}\label{ce-tuxednh-gini-theo-phuxe9p-chia-nhiux1ec1u-nhuxe1nh}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Thuộc tính}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Giá trị}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{C0}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{C1}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Gini nhóm}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Gender & M & 6 & 4 & 0.480000 \\
+Gender & F & 4 & 6 & 0.480000 \\
+Car & Family & 1 & 3 & 0.375000 \\
+Car & Sports & 8 & 0 & 0.000000 \\
+Car & Luxury & 1 & 7 & 0.218750 \\
+Size & Small & 3 & 2 & 0.480000 \\
+Size & Medium & 3 & 4 & 0.489796 \\
+Size & Large & 2 & 2 & 0.500000 \\
+Size & XL & 2 & 2 & 0.500000 \\
+\end{longtable}
+
+Gender: \((10/20)0,48 + (10/20)0,48 = 0,48\). Car type: \((4/20)0,375 + (8/20)0 + (8/20)0,21875 = 0,1625\). Shirt size: \((5/20)0,48 + (7/20)(24/49) + (4/20)0,5 + (4/20)0,5 = 0,491429\).
+
+\paragraph{f) Kết luận}\label{f-kux1ebft-luux1eadn}
+
+Trong ba thuộc tính cần so sánh, Car Type có Gini nhỏ nhất, nên là phép chia tốt nhất. Code \texttt{\ Ex07\_DecisionTree\_Gini.py} in các số đếm và Gini trọng số.
+
+\subsection{Ex8. Cây quyết định: thuộc tính liên tục}\label{ex8.-cuxe2y-quyux1ebft-ux111ux1ecbnh-thuux1ed9c-tuxednh-liuxean-tux1ee5c}
+
+Cùng 9 mẫu Ex6, entropy 0,991076. Với \(a_{3}\), sắp các giá trị khác nhau: 1,3,4,5,6,7,8. Các ngưỡng giữa hai giá trị liên tiếp là 2; 3,5; 4,5; 5,5; 6,5; 7,5. Ví dụ ngưỡng 2: nhóm \(a_{3} \leq 2\) gồm 1 dương, 0 âm; nhóm còn lại 3 dương, 5 âm. Entropy sau chia \(1/9 \cdot 0 + 8/9 \cdot H(3/8,5/8) = 0,848386\), Gain=0,142690.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1700}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2300}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ngưỡng}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Trái (+/-)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Phải (+/-)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Entropy sau}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Gain}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2 & 1/0 & 3/5 & 0.848386 & 0.142690 \\
+3.5 & 1/1 & 3/4 & 0.988511 & 0.002565 \\
+4.5 & 2/1 & 2/4 & 0.918296 & 0.072780 \\
+5.5 & 2/3 & 2/2 & 0.983861 & 0.007215 \\
+6.5 & 3/3 & 1/2 & 0.972765 & 0.018311 \\
+7.5 & 4/4 & 0/1 & 0.888889 & 0.102187 \\
+\end{longtable}
+
+\textbf{Kết luận.} Gain tốt nhất của \(a_{3}\) là 0,142690 tại ngưỡng 2. So sánh \(a_{1} = 0,229437\), \(a_{2} = 0,007215\), \(a_{3} = 0,142690\), chọn \(a_{1}\). Theo Gini giữa \(a_{1},a_{2}\) cũng chọn \(a_{1}\). Code \hspace{0pt}\nolinkurl{Ex08_DecisionTree_Continuous.py} thử toàn bộ sáu ngưỡng.
+
+\subsection{\texorpdfstring{K-means (Ex7 trong đề): 8 điểm, \(\mathbf{k}\mathbf{=}\mathbf{3}\)}{K-means (Ex7 trong đề): 8 điểm, \textbackslash mathbf\{k\}\textbackslash mathbf\{=\}\textbackslash mathbf\{3\}}}\label{k-means-ex7-trong-ux111ux1ec1-8-ux111iux1ec3m-mathbfkmathbfmathbf3}
+
+8 điểm: A1=(2,10), A2=(2,5), A3=(8,4), A4=(5,8), A5=(7,5), A6=(6,4), A7=(1,2), A8=(4,9). Chọn \(k = 3\) và tâm ban đầu A1, A4, A7 (đề không ấn định tâm). Khoảng cách Euclid, gán vào tâm gần nhất. Ví dụ A2 đến C1 là 5; đến C2 là \(\sqrt{18} = 4,2426\); đến C3 là \(\sqrt{10} = 3,1623\) nên thuộc C3.
+
+\paragraph{Vòng 1}\label{vuxf2ng-1}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Mẫu}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\[d_{1}\]
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\[d_{2}\]
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\[d_{3}\]
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Cụm}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A1 & 0.0000 & 3.6056 & 8.0623 & 1 \\
+A2 & 5.0000 & 4.2426 & 3.1623 & 3 \\
+A3 & 8.4853 & 5.0000 & 7.2801 & 2 \\
+A4 & 3.6056 & 0.0000 & 7.2111 & 2 \\
+A5 & 7.0711 & 3.6056 & 6.7082 & 2 \\
+A6 & 7.2111 & 4.1231 & 5.3852 & 2 \\
+A7 & 8.0623 & 7.2111 & 0.0000 & 3 \\
+A8 & 2.2361 & 1.4142 & 7.6158 & 2 \\
+\end{longtable}
+
+Cập nhật tâm: \(C_{1} = (2.0000,10.0000)\); \(C_{2} = (6.0000,6.0000)\); \(C_{3} = (1.5000,3.5000)\). Ví dụ \(C_{2} = \left( A_{3} + A_{4} + A_{5} + A_{6} + A_{8} \right)/5 = (30/5,30/5) = (6,6)\).
+
+\paragraph{Vòng 2}\label{vuxf2ng-2}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Mẫu}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\[d_{1}\]
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\[d_{2}\]
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\[d_{3}\]
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Cụm}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A1 & 0.0000 & 5.6569 & 6.5192 & 1 \\
+A2 & 5.0000 & 4.1231 & 1.5811 & 3 \\
+A3 & 8.4853 & 2.8284 & 6.5192 & 2 \\
+A4 & 3.6056 & 2.2361 & 5.7009 & 2 \\
+A5 & 7.0711 & 1.4142 & 5.7009 & 2 \\
+A6 & 7.2111 & 2.0000 & 4.5277 & 2 \\
+A7 & 8.0623 & 6.4031 & 1.5811 & 3 \\
+A8 & 2.2361 & 3.6056 & 6.0415 & 1 \\
+\end{longtable}
+
+Cập nhật tâm: \(C_{1} = (3.0000,9.5000)\); \(C_{2} = (6.5000,5.2500)\); \(C_{3} = (1.5000,3.5000)\).
+
+\subsubsection{K-means: vòng lặp 3--4 và hội tụ}\label{k-means-vuxf2ng-lux1eb7p-34-vuxe0-hux1ed9i-tux1ee5}
+
+\paragraph{Vòng 3}\label{vuxf2ng-3}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Mẫu}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\[d_{1}\]
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\[d_{2}\]
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\[d_{3}\]
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Cụm}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A1 & 1.1180 & 6.5431 & 6.5192 & 1 \\
+A2 & 4.6098 & 4.5069 & 1.5811 & 3 \\
+A3 & 7.4330 & 1.9526 & 6.5192 & 2 \\
+A4 & 2.5000 & 3.1325 & 5.7009 & 1 \\
+A5 & 6.0208 & 0.5590 & 5.7009 & 2 \\
+A6 & 6.2650 & 1.3463 & 4.5277 & 2 \\
+A7 & 7.7621 & 6.3885 & 1.5811 & 3 \\
+A8 & 1.1180 & 4.5069 & 6.0415 & 1 \\
+\end{longtable}
+
+Cập nhật tâm: \(C_{1} = (3.6667,9.0000)\); \(C_{2} = (7.0000,4.3333)\); \(C_{3} = (1.5000,3.5000)\).
+
+\paragraph{Vòng 4}\label{vuxf2ng-4}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Mẫu}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\[d_{1}\]
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\[d_{2}\]
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\[d_{3}\]
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Cụm}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A1 & 1.9437 & 7.5572 & 6.5192 & 1 \\
+A2 & 4.3333 & 5.0442 & 1.5811 & 3 \\
+A3 & 6.6165 & 1.0541 & 6.5192 & 2 \\
+A4 & 1.6667 & 4.1767 & 5.7009 & 1 \\
+A5 & 5.2068 & 0.6667 & 5.7009 & 2 \\
+A6 & 5.5176 & 1.0541 & 4.5277 & 2 \\
+A7 & 7.4907 & 6.4377 & 1.5811 & 3 \\
+A8 & 0.3333 & 5.5478 & 6.0415 & 1 \\
+\end{longtable}
+
+Cập nhật tâm: \(C_{1} = (3.6667,9.0000)\); \(C_{2} = (7.0000,4.3333)\); \(C_{3} = (1.5000,3.5000)\). Vòng 4 không đổi nhóm và tâm. Kết quả: \(C_{1} = \{ A_{1},A_{4},A_{8}\}\), \(C_{2} = \{ A_{3},A_{5},A_{6}\}\), \(C_{3} = \{ A_{2},A_{7}\}\). SSE=14,3333. Code \texttt{\ Ex07\_KMeans.py} in toàn bộ các vòng và sinh hình.
+
+\begin{center}
+\includegraphics[width=2.6in,height=1.85714in]{assets/media/image9.png}\par\small
+\emph{Các cụm sau khi hội tụ và tâm cụm.}
+\end{center}
+
+\subsection{Luật kết hợp (Ex8 và Ex9 trong đề)}\label{luux1eadt-kux1ebft-hux1ee3p-ex8-vuxe0-ex9-trong-ux111ux1ec1}
+
+Dữ liệu 10 giao dịch, mỗi dòng một giỏ hàng. Đề Ex8 không nêu rõ cách gộp; mặc định tính theo transaction giống Ex9, đồng thời trình bày trường hợp gộp theo khách hàng để đối chiếu.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2200}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2800}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ID khách}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ID giao dịch}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tập mục}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 0001 & a,d,e \\
+1 & 0024 & a,b,c,e \\
+2 & 0012 & a,b,d,e \\
+2 & 0031 & a,c,d,e \\
+3 & 0015 & b,c,e \\
+3 & 0022 & b,d,e \\
+4 & 0029 & c,d \\
+4 & 0040 & a,b,c \\
+5 & 0033 & a,d,e \\
+5 & 0038 & a,b,e \\
+\end{longtable}
+
+\paragraph{a) Support theo giao dịch}\label{a-support-theo-giao-dux1ecbch}
+
+\(e\) xuất hiện ở 8 giao dịch, \(bd\) xuất hiện ở 0012 và 0022, cả hai đều chứa \(e\). Vậy \(s(e) = 8/10 = 0,8\), \(s(bd) = 2/10 = 0,2\), \(s(bde) = 2/10 = 0,2\).
+
+\paragraph{b) Confidence}\label{b-confidence}
+
+\(conf(bd \rightarrow e) = 2/2 = 1\); \(conf(e \rightarrow bd) = 2/8 = 0,25\). Confidence không đối xứng vì mẫu số khác nhau. Nếu gộp giao dịch theo từng khách, có 5 giỏ: \(s(e) = 4/5\), \(s(bd) = 5/5\), \(s(bde) = 4/5\); confidence lần lượt 0,8 và 1. Không được trộn hai đơn vị đếm. Code \texttt{\ Ex08\_AssociationRules.py} và \texttt{\ Ex09\_AssociationRules.py} đối chiếu.
+
+\subsection{Ex10. Apriori: sinh ứng viên 4-itemset}\label{ex10.-apriori-sinh-ux1ee9ng-viuxean-4-itemset}
+
+Tập phổ biến độ dài 3: 123, 124, 125, 134, 135, 234, 235, 345. Tập mục \(I = \{ 1,2,3,4,5\}\). Dùng cách viết tắt 123 biểu thị \(\{ 1,2,3\}\).
+
+\paragraph{\texorpdfstring{a) Nối \(\mathbf{F}_{\mathbf{3}}\mathbf{\times}\mathbf{F}_{\mathbf{1}}\)}{a) Nối \textbackslash mathbf\{F\}\_\{\textbackslash mathbf\{3\}\}\textbackslash mathbf\{\textbackslash times\}\textbackslash mathbf\{F\}\_\{\textbackslash mathbf\{1\}\}}}\label{a-nux1ed1i-mathbff_mathbf3mathbftimesmathbff_mathbf1}
+
+Thêm một mục khác vào mỗi tập 3 mục và bỏ trùng. Chẳng hạn 123 nối 4 sinh 1234, nối 5 sinh 1235. Kết quả: 1234, 1235, 1245, 1345, 2345.
+
+\paragraph{b) Nối Apriori}\label{b-nux1ed1i-apriori}
+
+Hai tập 3 mục đã sắp thứ tự có hai mục đầu giống nhau mới được nối. Ví dụ 123 và 124 nối 1234. 123 và 125 nối 1235; 124 và 125 nối 1245; 134 và 135 nối 1345; 234 và 235 nối 2345. Có cùng năm ứng viên ở bước này.
+
+\paragraph{c) Cắt tỉa}\label{c-cux1eaft-tux1ec9a}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1800}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2600}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ứng viên}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Các tập con không thuộc} \(F_{3}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Giữ/loại}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1234 & Không & Giữ \\
+1235 & Không & Giữ \\
+1245 & 145,245 & Loại \\
+1345 & 145 & Loại \\
+2345 & 245 & Loại \\
+\end{longtable}
+
+Chỉ còn 1234 và 1235. Chưa thể gọi chúng là tập phổ biến 4 mục vì chưa có dữ liệu giao dịch để đếm support. Code \texttt{\ Ex10\_AprioriCandidates.py} cho cùng kết quả.
+
+\section{PHẦN III. CHƯƠNG TRÌNH ỨNG DỤNG THỰC TẾ}\label{phux1ea7n-iii.-chux1b0ux1a1ng-truxecnh-ux1ee9ng-dux1ee5ng-thux1ef1c-tux1ebf}
+
+\subsection{1. Mô tả bài toán}\label{muxf4-tux1ea3-buxe0i-touxe1n}
+
+Xây dựng chương trình minh họa KNN phân lớp nhãn bệnh tim trên dữ liệu Cleveland. Đầu vào là 13 đặc trưng đã mã hóa theo bộ dữ liệu, đầu ra là lớp 0 hoặc 1. Chương trình chạy trên Terminal, có chế độ đánh giá tự động và nhập dữ liệu. Không dùng kết quả như chẩn đoán hoặc tư vấn y khoa.
+
+\subsection{2. Mô tả dữ liệu}\label{muxf4-tux1ea3-dux1eef-liux1ec7u}
+
+Bộ Cleveland {[}6{]} có 303 dòng, lớp 0 có 164 mẫu, lớp 1 có 139 mẫu. Có 4 ô thiếu ở ca, 2 ô thiếu ở thal. Tệp được lưu trong data/processed.cleveland.data; tải trực tiếp UCI không thành công trong môi trường chạy nên lấy bản sao công khai {[}7{]}, đối chiếu với bản sao thứ hai {[}8{]}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1700}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5400}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2900}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Cột}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ý nghĩa}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Xử lý}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+age & Tuổi (năm) & Số \\
+sex & Giới tính mã hóa 0/1 & Phân loại \\
+cp & Loại đau ngực (1--4) & Phân loại \\
+trestbps & Huyết áp nghỉ (mmHg) & Số \\
+chol & Cholesterol (mg/dL) & Số \\
+fbs & Đường huyết lúc đói trên ngưỡng mã hóa 0/1 & Phân loại \\
+restecg & Điện tâm đồ nghỉ (0--2) & Phân loại \\
+thalach & Nhịp tim tối đa (bpm) & Số \\
+exang & Đau ngực do gắng sức 0/1 & Phân loại \\
+oldpeak & Độ chênh ST khi gắng sức so với nghỉ & Số \\
+slope & Độ dốc ST (1--3) & Phân loại \\
+ca & Số mạch lớn quan sát (0--3) & Số \\
+thal & Mã kết quả thal (3,6,7) & Phân loại \\
+num & Nhãn gốc 0--4, gộp 0/1 & Đích \\
+\end{longtable}
+
+\subsection{3. Mô tả hệ thống được cài đặt}\label{muxf4-tux1ea3-hux1ec7-thux1ed1ng-ux111ux1b0ux1ee3c-cuxe0i-ux111ux1eb7t}
+
+Đọc Cleveland \(\rightarrow\) xác định X, y \(\rightarrow\) chia 80/20\\
+\(\rightarrow\) điền thiếu, mã hóa, chuẩn hóa \(\rightarrow\) KNN \(\rightarrow\) kết quả
+
+Dữ liệu phân tầng, seed 42: 242 train, 61 test. Với biến số, điền thiếu bằng trung vị rồi chuẩn hóa StandardScaler; với biến phân loại, điền mode rồi OneHotEncoder. Tất cả tham số được fit trên train, áp dụng cho test, tránh rò rỉ dữ liệu. Sau biến đổi, khoảng cách Euclid được tính trên vector số đã chuẩn hóa và mã one-hot. Đếm phiếu không trọng số; nếu khoảng cách trùng, lấy thứ tự train.
+
+\paragraph{Các chức năng}\label{cuxe1c-chux1ee9c-nux103ng}
+
+\begin{itemize}
+\item
+  Đọc dữ liệu cục bộ, nếu thiếu file thì thử tải UCI. In số mẫu, lớp, giá trị thiếu.
+\item
+  Tự cài đặt tìm láng giềng và dự đoán. Đánh giá \(k = 1,3,5,7,9\) theo accuracy, precision, recall, F1.
+\item
+  Dự đoán mẫu test đầu tiên như một mẫu chưa biết; in nhãn thật để đối chiếu sau dự đoán.
+\item
+  Chế độ nhập tay 13 cột theo mã dữ liệu, trả nhãn dự đoán, không diễn giải lâm sàng.
+\end{itemize}
+
+\begin{center}
+\includegraphics[width=4.9in,height=3.675in]{assets/media/image10.png}\par\small
+\emph{Biểu diễn tuổi và nhịp tim tối đa theo nhãn; hai lớp có vùng chồng lấn.}
+\end{center}
+
+Chạy \texttt{\ python\ HeartDisease\_KNN.py} hoặc thêm \texttt{\ –interactive}. Cài thư viện theo requirements.txt. Tập dữ liệu đi kèm nên không cần tải lại.
+
+\subsection{4. Kết quả và phân tích}\label{kux1ebft-quux1ea3-vuxe0-phuxe2n-tuxedch}
+
+\paragraph{4.1. Đánh giá trên 61 mẫu kiểm thử}\label{ux111uxe1nh-giuxe1-truxean-61-mux1eabu-kiux1ec3m-thux1eed}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\[k\]
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{TN}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{FP}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{FN}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{TP}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Acc.}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Prec.}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Recall}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{F1}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 24 & 9 & 3 & 25 & 0.8033 & 0.7353 & 0.8929 & 0.8065 \\
+3 & 26 & 7 & 2 & 26 & 0.8525 & 0.7879 & 0.9286 & 0.8525 \\
+5 & 29 & 4 & 2 & 26 & 0.9016 & 0.8667 & 0.9286 & 0.8966 \\
+7 & 30 & 3 & 2 & 26 & 0.9180 & 0.8966 & 0.9286 & 0.9123 \\
+9 & 30 & 3 & 2 & 26 & 0.9180 & 0.8966 & 0.9286 & 0.9123 \\
+\end{longtable}
+
+Với \(k = 5\) (chọn trước để minh họa), ma trận \(\begin{bmatrix}
+29 & 4 \\
+2 & 26
+\end{bmatrix}\): \(TN = 29\), \(FP = 4\), \(FN = 2\), \(TP = 26\).
+
+\[Acc = \frac{55}{61} = 0,901639,\quad Precision = \frac{26}{30} = 0,866667,\]
+
+\[Recall = \frac{26}{28} = 0,928571,\quad\quad F_{1} = \frac{52}{58} = 0,896552.\]
+
+Accuracy của \(k = 7,9\) là 91,80\% trong lần chia này, cao hơn \(k = 5\) khoảng 1,64 điểm phần trăm (một mẫu). Không dùng kết quả test này để tuyên bố \(k\) tối ưu; nếu triển khai nghiên cứu tiếp, chọn \(k\) bằng CV trên train trước khi kiểm tra độc lập. Hai mẫu thuộc lớp dương dự đoán sai tại \(k = 5\); cần xem xét recall bên cạnh accuracy.
+
+\paragraph{4.2. Dự đoán mẫu chưa biết}\label{dux1ef1-ux111ouxe1n-mux1eabu-chux1b0a-biux1ebft}
+
+Mẫu đầu tiên test: age=59, sex=1, cp=4, trestbps=138, chol=271, fbs=0, restecg=2, thalach=182, exang=0, oldpeak=0, slope=1, ca=0, thal=3. Sau biến đổi bằng tham số train, năm láng giềng gần nhất có khoảng cách 1,6953; 1,7954; 1,9591; 1,9706; 2,1405 với nhãn 0,0,1,0,1. KNN bỏ phiếu 3:2 cho lớp 0. Nhãn thật 0, dự đoán đúng ở mẫu minh họa này. Không suy rộng thành kết luận y tế.
+
+\paragraph{4.3. Nhận xét}\label{nhux1eadn-xuxe9t}
+
+KNN có kết quả khá tốt trên tập test đã chọn, song cỡ mẫu còn nhỏ, một lần chia không phản ánh đầy đủ độ ổn định và chưa có xác thực ngoài dữ liệu Cleveland. Phương pháp tiền xử lý có ảnh hưởng đến khoảng cách. Dữ liệu cũ và mã hóa chuyên môn hạn chế khả năng áp dụng vào bối cảnh khác.
+
+\Needspace{3\baselineskip}
+\phantomsection\label{KPDL_TOC_033}{}\textbf{4.4. Minh chứng kiểm thử trên máy cá nhân}
+
+Sau khi giải nén SourceCode.zip, mở thư mục bằng VS Code, cài đặt thư viện và chạy chương trình. Ảnh dưới là minh chứng người dùng cung cấp ngày 10/12/2026: chương trình HeartDisease\_KNN.py chạy chế độ -\/-interactive, in bảng đánh giá, tiếp nhận 13 thuộc tính và trả nhãn 0.
+
+\begin{center}
+\includegraphics[width=6.05in,height=2.09854in]{assets/media/image11.png}\par\small
+\emph{Hình bổ sung 4. Terminal VS Code: dữ liệu nhập, nhãn dự đoán và dấu nhắc PowerShell sau khi hoàn thành (cắt vùng Terminal từ ảnh minh chứng).}
+\end{center}
+
+\Needspace{3\baselineskip}
+\textbf{Đối chiếu kết quả kiểm thử}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3306}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6694}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Hạng mục}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Kết quả}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Tổng dữ liệu & 303 mẫu; 242 train; 61 test \\
+KNN k = 5 & TN=29, FP=4, FN=2, TP=26 \\
+Accuracy & (29+26)/61 = 90,16\% \\
+Mẫu nhập minh họa & 13 thuộc tính; dự đoán 0, nhãn thật 0 \\
+Tình trạng chạy & Quay lại dấu nhắc PowerShell, không thấy lỗi \\
+\end{longtable}
+
+Mẫu nhập thủ công là mẫu đã tách khỏi tập huấn luyện, không phải dữ liệu của bệnh nhân mới bên ngoài bộ dữ liệu. Kết quả nhãn 0 chỉ là minh họa phân lớp, không thay thế đánh giá y khoa. Dự đoán đúng một mẫu không chứng minh độ tin cậy lâm sàng.
+
+\subsection{5. Kết luận}\label{kux1ebft-luux1eadn}
+
+Các bài tập cho thấy thuật toán khác nhau giải quyết các mục tiêu khác nhau: KNN dựa trên khoảng cách; Naive Bayes dựa trên xác suất; cây quyết định dựa trên độ thuần; K-means tìm cụm; Apriori và FP-Growth tìm tập phổ biến. Việc tính tay trên bộ nhỏ giúp kiểm tra được từng phép tính; chương trình Python đối chiếu và mở rộng sang dữ liệu thực tế. Trên Iris, hai đặc trưng PL và PW cho kết quả phân lớp cạnh tranh với bốn đặc trưng trong lần chia khảo sát. PCA giữ 95,81\% phương sai với hai chiều, nhưng thành phần chính không còn là thuộc tính vật lý gốc. Trên Cleveland, KNN với \(k = 5\) đúng 55/61 mẫu. Hạn chế là kết quả phụ thuộc cách chia, đặc trưng, mã hóa và lựa chọn tham số. Chương trình chỉ là thực hành học máy.
+
+Giới hạn: chưa có bản gốc FeatureExtraction-Selection-Reduction để dịch trang 1--6 và chưa xác nhận được dữ liệu riêng giảng viên ấn định. Báo cáo đã thực hiện lại Example và Exercise 3.2.1 theo dữ kiện trong báo cáo tham khảo, với seed 74, không gọi đây là bản dịch. Weka không thực hiện; C4.5 là bản minh họa rút gọn.
+
+\subsection{6. Tài liệu tham khảo}\label{tuxe0i-liux1ec7u-tham-khux1ea3o}
+
+{[}1{]} Nguyễn Thị Ngọc Anh, Nội dung báo cáo kết thúc học phần Khai phá dữ liệu, đề bài cung cấp.
+
+{[}2{]} Nguyễn Thị Ngọc Anh, Bài tập Chương 3 -- Data Preprocessing (Iris Dataset), đề thực hành cung cấp.
+
+{[}3{]} J. Han, M. Kamber, J. Pei, \emph{Data Mining: Concepts and Techniques}, 3rd ed., Morgan Kaufmann, 2012; slide Chương 3: \url{https://hanj.cs.illinois.edu/bk3/bk3_slidesindex.htm}.
+
+{[}4{]} Nguyễn Thị Ngọc Anh, \emph{Association Rules -- Luật kết hợp}, slide 48 trang, tài liệu giảng dạy cung cấp.
+
+{[}5{]} R. A. Fisher, Iris, UCI Machine Learning Repository: \url{https://archive.ics.uci.edu/dataset/53/iris}; bản hiệu chỉnh scikit-learn: \url{https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html}.
+
+{[}6{]} A. Janosi, W. Steinbrunn, M. Pfisterer, R. Detrano, Heart Disease, UCI Machine Learning Repository (1988): \url{https://archive.ics.uci.edu/dataset/45/heart+disease}, DOI 10.24432/C52P4X.
+
+{[}7{]} Bản sao Cleveland: \url{https://github.com/Nethranandps/Coronary_heart_disease/blob/main/processed.cleveland.data}.
+
+{[}8{]} Bản sao đối chiếu: \url{https://github.com/reinaldoq/processing-heart-disease-dataset/blob/master/processed.cleveland.data}.
+
+{[}9{]} Lê Tấn Trình, Báo cáo kết thúc học phần Khai phá dữ liệu, tháng 11/2026, file BaoCao(3).pdf, trang PDF 8--12. Chỉ dùng để xác định dữ kiện Example và Exercise 3.2.1; các kết quả PCA trong báo cáo này được tính lại.
+
+\section{PHỤ LỤC}\label{phux1ee5-lux1ee5c-1}
+
+\subsection{Phụ lục A. Phạm vi, quy ước và đối chiếu yêu cầu}\label{phux1ee5-lux1ee5c-a.-phux1ea1m-vi-quy-ux1b0ux1edbc-vuxe0-ux111ux1ed1i-chiux1ebfu-yuxeau-cux1ea7u}
+
+Báo cáo hệ thống các kiến thức theo đề kết thúc học phần {[}1{]}, sau đó giải các bài tập trên dữ liệu của đề và triển khai một chương trình KNN trên dữ liệu Cleveland. Mỗi kết quả thực nghiệm có thể tái lập bằng các chương trình Python đi kèm. Chương 3 về Iris được trình bày trong một bộ slide và mã nguồn riêng {[}2{]}.
+
+Các bảng tính được làm tròn khi trình bày, nhưng chương trình sử dụng giá trị chưa làm tròn. Ký hiệu \(+\) và \(-\) biểu thị hai nhãn của đề; với dữ liệu bệnh tim, 1 biểu thị nhãn có bệnh trong bộ dữ liệu, 0 biểu thị không có bệnh. Confusion matrix sử dụng hàng là nhãn thật, cột là nhãn dự đoán. Với KNN, nếu bằng khoảng cách thì giữ thứ tự bản ghi; nếu đồng phiếu thì ưu tiên lớp xuất hiện gần nhất trong các lớp đồng phiếu.
+
+Giới hạn tài liệu. Chưa có tài liệu FeatureExtraction-Selection-Reduction nguyên bản. Hai bài 3.2.1 được giải độc lập theo dữ kiện ở {[}9{]}, chưa xác nhận đề riêng do giảng viên ấn định. Ví dụ PCA ba điểm vẫn dùng để minh họa tính tay; PCA\_321.py là chương trình bổ sung riêng.
+
+Bộ Iris là phiên bản đã hiệu chỉnh đi kèm scikit-learn; bộ Cleveland là bản sao công khai của dữ liệu UCI, đối chiếu nội dung với hai kho lưu trữ độc lập. Nguồn được ghi ở cuối báo cáo. Chương trình bệnh tim chỉ có mục đích học thuật, không dùng để ra quyết định y khoa.
+
+\paragraph{Đối chiếu mã nguồn}\label{ux111ux1ed1i-chiux1ebfu-muxe3-nguux1ed3n}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2900}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7100}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Nội dung}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{File trong SourceCode}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+KNN Ex1 & \hspace{0pt}\nolinkurl{Ex01_KNN_1D.py} \\
+KNN Ex2a/b & \hspace{0pt}\nolinkurl{Ex02a_KNN_2D.py}, \hspace{0pt}\nolinkurl{Ex02b_KNN_80_20.py} \\
+KNN Iris & \hspace{0pt}\nolinkurl{Ex03_KNN_Iris.py} \\
+Naive Bayes & \texttt{\ Ex04\_NaiveBayes\_binary.py}, \texttt{\ Ex05\_NaiveBayes\_Tennis.py} \\
+Decision tree & \texttt{\ Ex06\_DecisionTree\_Entropy.py}, \texttt{\ Ex07\_DecisionTree\_Gini.py}, \hspace{0pt}\nolinkurl{Ex08_DecisionTree_Continuous.py}, \texttt{\ DecisionTree\_ID3\_C45.py} \\
+K-means & \texttt{\ Ex07\_KMeans.py} \\
+Luật kết hợp & \texttt{\ Ex08\_AssociationRules.py}, \texttt{\ Ex09\_AssociationRules.py}, \texttt{\ Ex10\_AprioriCandidates.py}, \texttt{\ Apriori\_FPGrowth.py} \\
+PCA minh họa & PCA\_MinhHoa.py; PCA\_321.py (dữ kiện tham khảo) \\
+Ứng dụng thực tế & \texttt{\ HeartDisease\_KNN.py}, \\
+Chạy kiểm chứng & \texttt{\ run\_all.py}, \texttt{\ ket\_qua/} \\
+\end{longtable}
+
+\subsection{Phụ lục B. Hướng dẫn chạy mã nguồn}\label{phux1ee5-lux1ee5c-b.-hux1b0ux1edbng-dux1eabn-chux1ea1y-muxe3-nguux1ed3n}
+
+Giải nén SourceCode.zip. Mở thư mục chứa requirements.txt trong VS Code, cài Python và chạy:
+
+\begin{quote}
+\begin{verbatim}
+python -m pip install -r requirements.txt
+python run_all.py --heart
+python HeartDisease_KNN.py --interactive
+\end{verbatim}
+\end{quote}
+
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+python PCA_321.py  # ma nguon bo sung 3.2.1, dat cung thu muc SourceCode
+\end{Verbatim}
+
+Chạy riêng từng file Ex*.py nếu cần đối chiếu một bài. Chương 3 có bộ Chuong3.zip riêng, gồm 16 script và kết quả minh họa. Slide thực hành đặt trong SourceCode.zip. Khi sử dụng báo cáo, cần tự đọc, kiểm tra và thực hành lại các phép tính để có thể giải thích kết quả; tuân thủ quy định của học phần về sử dụng công cụ hỗ trợ.
+
+\Needspace{3\baselineskip}
+\phantomsection\label{KPDL_TOC_039}{}\textbf{Phụ lục B.1. Minh chứng chạy bài tập và kiểm tra tệp đầu ra}
+
+Ảnh minh chứng do người dùng cung cấp ngày 10/12/2026. Lệnh python run\_all.py trong thư mục Chương 3 kết thúc với thông báo ``Hoàn thành: 16/16''. Các file CSV và PNG được tạo trong ket\_qua.
+
+\begin{center}
+\includegraphics[width=5.3in,height=1.84153in]{assets/media/image12.png}\par\small
+\emph{Hình bổ sung 5. Chạy 16 bài tiền xử lý dữ liệu trên Iris (cắt vùng Terminal).}
+\end{center}
+
+\begin{center}
+\includegraphics[width=5.3in,height=1.34736in]{assets/media/image13.png}\par\small
+\emph{Hình bổ sung 6. Danh sách bảng CSV, biểu đồ và nhật ký kết quả Chương 3.}
+\end{center}
+
+Ngoài Chương 3, SourceCode.zip có các log Ex01--Ex10, PCA\_MinhHoa, Apriori\_FPGrowth và HeartDisease\_KNN. File BaiTap\_ThucHanh.pptx mở được trên máy người dùng. Việc mở thư mục cho thấy tệp đã sinh, nhưng vẫn cần kiểm tra nội dung từng bảng nếu dùng làm minh chứng.
+
+\subsection{Phụ lục C. Công thức sử dụng}\label{phux1ee5-lux1ee5c-c.-cuxf4ng-thux1ee9c-sux1eed-dux1ee5ng}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2900}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7100}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Nội dung}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Công thức}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+KNN & \(d(x,q) = \sqrt{\sum_{j}^{}\left( x_{j} - q_{j} \right)^{2}}\) \\
+Naive Bayes & \(s(c) = P(c)\prod_{j}^{}P\left( x_{j} \mid c \right)\) \\
+ID3 & \(Gain(A) = H(S) - H(S \mid A)\) \\
+C4.5 & \(GainRatio(A) = Gain(A)/SplitInfo(A)\) \\
+Gini & \(G = 1 - \sum_{c}^{}p_{c}^{2}\) \\
+K-means & \(\mu_{j} = \sum_{x_{i} \in C_{j}}^{}x_{i}/\left| C_{j} \right|\) \\
+Luật kết hợp & \(s(X) = n(X)/|D|\); \(conf(X \rightarrow Y) = n(X \cup Y)/n(X)\) \\
+PCA & \(Energy(k) = \sum_{i = 1}^{k}\lambda_{i}/\sum_{i = 1}^{d}\lambda_{i}\) \\
+Đánh giá & \(Acc = (TP + TN)/(TP + TN + FP + FN)\) \\
+\end{longtable}
+
+\end{document}
